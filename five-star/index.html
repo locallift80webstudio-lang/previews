@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Five Star Pressure Washer Services LLC · Katy & Houston, TX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-alt: #F1F5F9;
+      --ink: #0F172A;
+      --ink-muted: #475569;
+      --line: #E2E8F0;
+      --blue: #0284C7;
+      --blue-dark: #0369A1;
+      --blue-soft: #E0F2FE;
+      --cyan: #06B6D4;
+      --navy: #091124;
+      --navy-2: #0F1E3D;
+      --gold: #F59E0B;
+      --green: #10B981;
+      --radius: 18px;
+      --shadow-lg: 0 24px 48px -16px rgba(15, 23, 42, 0.16);
+      --shadow-md: 0 12px 28px -10px rgba(2, 132, 199, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(82px + env(safe-area-inset-bottom));
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .brand, .stat-num, .est-price {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-130%) skewX(-20deg); }
+      100% { transform: translateX(240%) skewX(-20deg); }
+    }
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(56, 189, 248, 0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Top Preview Bar */
+    .demo-banner {
+      background: #020617;
+      color: #CBD5E1;
+      font-size: 12px;
+      padding: 8px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .demo-banner strong { color: #38BDF8; letter-spacing: 0.03em; }
+
+    /* Sticky Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+    }
+    .nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 17.5px;
+      letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0284C7, #091124);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.25);
+    }
+    .brand-sub {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .nav-links {
+      display: none;
+      gap: 26px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: linear-gradient(135deg, #0284C7, #0369A1);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 10px 18px;
+      border-radius: 11px;
+      white-space: nowrap;
+      animation: pulseRing 2.6s infinite;
+    }
+
+    @media (min-width: 820px) {
+      .nav-links { display: flex; }
+      body { padding-bottom: 0; }
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: radial-gradient(circle at 82% 18%, rgba(6, 182, 212, 0.28), transparent 44%),
+                  radial-gradient(circle at 12% 80%, rgba(2, 132, 199, 0.18), transparent 42%),
+                  linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #fff;
+      padding: 44px 0 62px;
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    @media (min-width: 900px) {
+      .hero { padding: 68px 0 84px; }
+      .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 48px; }
+    }
+
+    .hero-media {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 28px 60px -14px rgba(0,0,0,0.6);
+      margin-bottom: 22px;
+    }
+    .hero-media img { width: 100%; height: auto; display: block; object-fit: cover; max-height: 360px; }
+    .hero-float-badge {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      background: rgba(9, 17, 36, 0.86);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-float-badge .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #22C55E;
+      box-shadow: 0 0 8px #22C55E;
+    }
+
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .stars { color: var(--gold); letter-spacing: 1px; }
+
+    .hero h1 {
+      font-size: clamp(30px, 4.6vw, 48px);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #38BDF8, #67E8F9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 16px;
+      color: #CBD5E1;
+      max-width: 540px;
+      margin-bottom: 24px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #0284C7, #0EA5E9);
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 14px 26px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 24px -6px rgba(14, 165, 233, 0.45);
+      transition: transform 0.16s, box-shadow 0.16s;
+    }
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 45%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.34), transparent);
+      animation: shimmer 3.2s infinite;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -6px rgba(14, 165, 233, 0.55); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 14px 22px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.22);
+      cursor: pointer;
+      transition: background 0.16s;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.16); }
+
+    .trust-row { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; color: #94A3B8; }
+    .trust-item { display: flex; align-items: center; gap: 6px; font-weight: 500; }
+    .trust-check { color: #38BDF8; font-weight: 800; }
+
+    /* Quote Card */
+    .quote-card {
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 28px 60px -14px rgba(0,0,0,0.55);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .quote-tag {
+      display: inline-block;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+    .quote-card h2 { font-size: 22px; font-weight: 800; margin-bottom: 4px; letter-spacing: -0.02em; }
+    .quote-card .sub { font-size: 13.5px; color: var(--ink-muted); margin-bottom: 18px; }
+    .form-group { margin-bottom: 13px; }
+    .form-group label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #F8FAFC;
+      color: var(--ink);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .form-control:focus { outline: 2px solid rgba(2,132,199,0.22); border-color: var(--blue); background: #fff; }
+    .quote-success {
+      display: none;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      margin-top: 12px;
+    }
+
+    /* Stats Strip */
+    .stats-strip {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 26px 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      text-align: center;
+    }
+    @media (min-width: 720px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+    .stat-num { font-size: clamp(26px, 4vw, 34px); font-weight: 800; color: var(--ink); letter-spacing: -0.025em; }
+    .stat-num span { color: var(--blue); }
+    .stat-label { font-size: 12.5px; font-weight: 600; color: var(--ink-muted); margin-top: 2px; }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .section-head { max-width: 640px; margin-bottom: 32px; }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+    .section-head h2 { font-size: clamp(25px, 3.8vw, 36px); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 8px; }
+    .section-head p { color: var(--ink-muted); font-size: 15.5px; }
+
+    /* Interactive Before/After Slider */
+    .ba-slider-box {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      aspect-ratio: 4 / 3;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--line);
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .ba-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .ba-after-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      clip-path: inset(0 0 0 50%);
+    }
+    .ba-divider {
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 50%;
+      width: 3px;
+      background: #fff;
+      box-shadow: 0 0 12px rgba(0,0,0,0.45);
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 4;
+    }
+    .ba-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+      border: 3px solid var(--blue);
+      pointer-events: none;
+      z-index: 5;
+    }
+    .ba-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 6;
+    }
+    .ba-label {
+      position: absolute;
+      top: 16px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #fff;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .ba-label.left { left: 16px; background: rgba(15, 23, 42, 0.86); }
+    .ba-label.right { right: 16px; background: rgba(16, 185, 129, 0.94); }
+
+    /* Service Photo Cards */
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 22px; }
+    @media (min-width: 680px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 980px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+    .srv-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.22s, box-shadow 0.22s;
+      display: flex;
+      flex-direction: column;
+    }
+    .srv-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+    .srv-img { width: 100%; height: 210px; object-fit: cover; display: block; }
+    .srv-body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
+    .srv-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .srv-body h3 { font-size: 19px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.015em; }
+    .srv-body p { font-size: 14px; color: var(--ink-muted); margin-bottom: 14px; flex: 1; }
+    .srv-link { font-size: 13.5px; font-weight: 700; color: var(--blue); display: inline-flex; align-items: center; gap: 4px; }
+
+    /* Multi-select Bundle Estimator */
+    .calc-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+    @media (min-width: 640px) { .calc-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 960px) { .calc-grid { grid-template-columns: repeat(4, 1fr); } }
+
+    .calc-tile {
+      border: 2px solid var(--line);
+      background: #F8FAFC;
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-align: left;
+    }
+    .calc-tile.active {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      box-shadow: 0 8px 18px -6px rgba(2, 132, 199, 0.25);
+    }
+    .calc-tile-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .calc-tile-name { font-weight: 800; font-size: 15px; color: var(--ink); }
+    .calc-check {
+      width: 20px; height: 20px; border-radius: 6px;
+      border: 2px solid #CBD5E1;
+      display: grid; place-items: center;
+      font-size: 12px; font-weight: 800; color: #fff;
+    }
+    .calc-tile.active .calc-check { background: var(--blue); border-color: var(--blue); }
+    .calc-tile-price { font-size: 13px; font-weight: 700; color: var(--blue-dark); }
+    .calc-tile-desc { font-size: 12px; color: var(--ink-muted); margin-top: 4px; }
+
+    .est-result {
+      background: linear-gradient(135deg, var(--navy), #1E3A8A);
+      color: #fff;
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+    @media (min-width: 680px) {
+      .est-result { flex-direction: row; text-align: left; }
+    }
+    .discount-pill {
+      display: inline-block;
+      background: #10B981;
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .est-price { font-size: 32px; font-weight: 800; color: #38BDF8; line-height: 1.1; }
+
+    /* 3-Step Process */
+    .steps-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 760px) { .steps-grid { grid-template-columns: repeat(3, 1fr); } }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+    }
+    .step-num {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #38BDF8;
+      font-weight: 800;
+      display: grid; place-items: center;
+      margin-bottom: 14px;
+    }
+    .step-card h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .step-card p { font-size: 14px; color: var(--ink-muted); }
+
+    /* Verified Reviews */
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .review-top { display: flex; justify-content: space-between; align-items: center; }
+    .review-badge {
+      font-size: 11px; font-weight: 700; color: var(--ink-muted);
+      background: var(--surface-alt); padding: 4px 10px; border-radius: 999px;
+    }
+    .review-text { font-size: 14.5px; color: var(--ink); line-height: 1.6; }
+    .review-author { font-size: 13px; font-weight: 700; color: var(--ink-muted); }
+
+    /* FAQ */
+    .faq-list { display: grid; gap: 10px; max-width: 820px; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 18px 20px;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: inherit;
+    }
+    .faq-q span { color: var(--blue); font-size: 20px; transition: transform 0.2s; }
+    .faq-item.open .faq-q span { transform: rotate(45deg); }
+    .faq-a { display: none; padding: 0 20px 18px; font-size: 14px; color: var(--ink-muted); }
+    .faq-item.open .faq-a { display: block; }
+
+    .areas-wrap { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .area-chip {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    /* CTA Band */
+    .cta-band {
+      background: linear-gradient(135deg, var(--navy), #0284C7);
+      color: #fff;
+      border-radius: 26px;
+      padding: 48px 24px;
+      text-align: center;
+      margin: 16px 0 56px;
+      box-shadow: var(--shadow-lg);
+    }
+    .cta-band h2 { font-size: clamp(25px, 4vw, 36px); margin-bottom: 10px; }
+    .cta-band p { color: #CBD5E1; max-width: 520px; margin: 0 auto 24px; font-size: 15.5px; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 30px 0 44px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: space-between;
+    }
+    @media (min-width: 700px) { .footer-inner { flex-direction: row; align-items: center; } }
+
+    .mobile-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      z-index: 70;
+    }
+    @media (min-width: 820px) { .mobile-bar { display: none; } }
+    .mobile-bar a { text-align: center; padding: 13px; border-radius: 12px; font-weight: 700; font-size: 14px; }
+    .m-call { background: var(--navy); color: #fff; }
+    .m-quote { background: var(--blue); color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <span><strong>PREVIEW DEMO</strong> · 100% Customizable to Your Photos, Pricing &amp; Wishes</span>
+    <span>Katy & Houston, TX · Katy & West Houston Top Rated</span>
+  </div>
+
+  <header>
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+          </svg>
+        </span>
+        <span>
+          Five Star Pressure Washer
+          <span class="brand-sub">Katy & Houston, TX</span>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="#results">Before &amp; After</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Estimator</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="tel:+18324046542" class="nav-cta">📞 (832) 404-6542</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-media">
+            <img src="carlos-hero.png" alt="Five Star Pressure Washer cleaning Alabama driveway" />
+            <div class="hero-float-badge">
+              <span class="dot"></span>
+              Same-Week Openings in Katy & Houston, TX
+            </div>
+          </div>
+          <div class="rating-pill">
+            <span class="stars">★★★★★</span>
+            <span>5.0 Rating · 60+ Verified Local Reviews</span>
+          </div>
+          <h1>Make Your Home Look <span>Brand New</span> Again.</h1>
+          <p>
+            Alabama red clay, black algae, and stubborn driveway stains erased safely. Commercial surface spinners for concrete plus gentle low-pressure soft washing for siding and roofs.
+          </p>
+          <div class="hero-actions">
+            <a href="tel:+18324046542" class="btn-primary">Call (832) 404-6542</a>
+            <a href="#pricing" class="btn-secondary">Instant Price Estimator</a>
+          </div>
+          <div class="trust-row">
+            <span class="trust-item"><span class="trust-check">✓</span> Licensed &amp; Insured</span>
+            <span class="trust-item"><span class="trust-check">✓</span> Plant &amp; Lawn Safe</span>
+            <span class="trust-item"><span class="trust-check">✓</span> Katy & West Houston Top Rated</span>
+          </div>
+        </div>
+
+        <div class="quote-card" id="quote">
+          <span class="quote-tag">Fast Free Estimate</span>
+          <h2>Request Your Quote</h2>
+          <p class="sub">No obligation. Tell us what needs washing and we'll text or call right back.</p>
+          <form id="quoteForm">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input class="form-control" id="name" type="text" placeholder="e.g. Sarah Jenkins" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input class="form-control" id="phone" type="tel" placeholder="(334) 555-0199" required />
+            </div>
+            <div class="form-group">
+              <label for="area">City / Area</label>
+              <select class="form-control" id="area">
+                <option>Wetumpka, AL</option>
+                <option>Montgomery, AL</option>
+                <option>Prattville, AL</option>
+                <option>Millbrook, AL</option>
+                <option>Pike Road, AL</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="srv">What Needs Cleaning?</label>
+              <select class="form-control" id="srv">
+                <option>Driveway &amp; Sidewalk Washing</option>
+                <option>Full House Soft Wash (Siding)</option>
+                <option>Patio / Pool Deck Cleaning</option>
+                <option>Complete Exterior Bundle (Save 15%)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%">Get My Free Estimate</button>
+            <div class="quote-success" id="quoteSuccess">
+              <strong>Demo Quote Sent!</strong> On your live site, this submits directly to <em>martinyanez64@yahoo.com</em> with SMS notification.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats-strip reveal">
+      <div class="container stats-grid">
+        <div>
+          <div class="stat-num"><span class="countup" data-target="5.0" data-decimals="1">0.0</span>★</div>
+          <div class="stat-label">Google &amp; Nextdoor Rating</div>
+        </div>
+        <div>
+          <div class="stat-num"><span class="countup" data-target="60">0</span>+</div>
+          <div class="stat-label">Verified Customer Reviews</div>
+        </div>
+        <div>
+          <div class="stat-num"><span class="countup" data-target="100">0</span>%</div>
+          <div class="stat-label">Plant-Safe Soft Wash</div>
+        </div>
+        <div>
+          <div class="stat-num">15<span>%</span></div>
+          <div class="stat-label">Multi-Service Bundle Savings</div>
+        </div>
+      </div>
+    </div>
+
+    <section id="results" class="reveal">
+      <div class="container">
+        <div class="section-head" style="text-align:center; margin:0 auto 32px;">
+          <div class="eyebrow">Interactive Comparison</div>
+          <h2>Slide to See the Transformation</h2>
+          <p>Drag the handle left and right to see how deep algae and black grime vanish in one visit.</p>
+        </div>
+        <div class="ba-slider-box" id="baBox">
+          <img src="carlos-before.png" alt="Dirty concrete patio before washing" class="ba-img" />
+          <div class="ba-after-wrap" id="baAfterWrap">
+            <img src="carlos-after.png" alt="Clean bright concrete patio after washing" class="ba-img" />
+          </div>
+          <span class="ba-label left">BEFORE</span>
+          <span class="ba-label right">AFTER</span>
+          <div class="ba-divider" id="baDivider"></div>
+          <div class="ba-handle" id="baHandle">↔</div>
+          <input type="range" min="5" max="95" value="50" class="ba-range" id="baRange" aria-label="Before and after comparison slider" />
+        </div>
+      </div>
+    </section>
+
+    <section id="services" style="background: var(--surface-alt);" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Our Exterior Services</div>
+          <h2>The Right Pressure for Every Surface</h2>
+          <p>We never blast delicate siding or landscaping with high pressure—every surface gets the exact method it needs.</p>
+        </div>
+        <div class="grid-3">
+          <div class="srv-card">
+            <img src="carlos-hero.png" alt="Concrete driveway pressure washing" class="srv-img" />
+            <div class="srv-body">
+              <div class="srv-tag">High-Power Surface Clean</div>
+              <h3>Driveways &amp; Walkways</h3>
+              <p>Commercial rotary surface cleaners lift years of tire marks, red clay, and black mildew without leaving zebra stripes.</p>
+              <a href="#pricing" class="srv-link">Estimate Driveway Cost →</a>
+            </div>
+          </div>
+          <div class="srv-card">
+            <img src="carlos-house.png" alt="Two-story house exterior soft washing" class="srv-img" />
+            <div class="srv-body">
+              <div class="srv-tag">Low-Pressure Soft Wash</div>
+              <h3>Full House Washing</h3>
+              <p>Safe for vinyl, brick, Hardie board, and stucco. We protect nearby shrubs and wash away green algae down to the root.</p>
+              <a href="#pricing" class="srv-link">Estimate House Wash →</a>
+            </div>
+          </div>
+          <div class="srv-card">
+            <img src="carlos-after.png" alt="Clean concrete patio and steps" class="srv-img" />
+            <div class="srv-body">
+              <div class="srv-tag">Outdoor Living Spaces</div>
+              <h3>Patios, Porches &amp; Pool Decks</h3>
+              <p>Make your backyard entertaining-ready again. Slippery moss and stains removed safely from concrete, stone, and pavers.</p>
+              <a href="#pricing" class="srv-link">Estimate Patio Cost →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Instant Bundle Estimator</div>
+          <h2>Build Your Custom Wash Package</h2>
+          <p>Select 1 or more surfaces below. Pick 2+ services to unlock an automatic <strong>15% Bundle Discount</strong>.</p>
+        </div>
+        <div class="calc-box">
+          <div class="calc-grid" id="calcGrid">
+            <div class="calc-tile active" data-price="145">
+              <div class="calc-tile-top">
+                <span class="calc-tile-name">Driveway &amp; Walk</span>
+                <span class="calc-check">✓</span>
+              </div>
+              <div class="calc-tile-price">~$145 avg</div>
+              <div class="calc-tile-desc">Standard 2-car concrete driveway + front walkway</div>
+            </div>
+            <div class="calc-tile" data-price="265">
+              <div class="calc-tile-top">
+                <span class="calc-tile-name">House Soft Wash</span>
+                <span class="calc-check">✓</span>
+              </div>
+              <div class="calc-tile-price">~$265 avg</div>
+              <div class="calc-tile-desc">Full siding, soffits, fascia &amp; exterior gutters</div>
+            </div>
+            <div class="calc-tile" data-price="155">
+              <div class="calc-tile-top">
+                <span class="calc-tile-name">Back Patio / Deck</span>
+                <span class="calc-check">✓</span>
+              </div>
+              <div class="calc-tile-price">~$155 avg</div>
+              <div class="calc-tile-desc">Concrete patio, steps &amp; outdoor seating area</div>
+            </div>
+            <div class="calc-tile" data-price="290">
+              <div class="calc-tile-top">
+                <span class="calc-tile-name">Roof Black-Streak</span>
+                <span class="calc-check">✓</span>
+              </div>
+              <div class="calc-tile-price">~$290 avg</div>
+              <div class="calc-tile-desc">No-pressure roof algae &amp; streak treatment</div>
+            </div>
+          </div>
+
+          <div class="est-result">
+            <div>
+              <div class="discount-pill" id="bundleBadge" style="display:none;">🎉 15% Multi-Service Bundle Applied!</div>
+              <div style="font-size:17px; font-weight:800;" id="estSummary">1 Service Selected · Driveway &amp; Walk</div>
+              <div style="font-size:13px; color:#CBD5E1; margin-top:3px;">Includes plant pre-soak, eco-safe solutions &amp; post-wash inspection.</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap; justify-content:center;">
+              <div>
+                <div style="font-size:11.5px; color:#94A3B8; text-transform:uppercase; font-weight:700;">Estimated Range</div>
+                <div class="est-price" id="estRange">$130 – $165</div>
+              </div>
+              <a href="#quote" class="btn-primary">Lock In Quote</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal" style="background: var(--surface-alt);">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Simple Process</div>
+          <h2>3 Steps to a Spotless Property</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Fast Upfront Quote</h3>
+            <p>Call (832) 404-6542 or submit the form above. We give a clear, honest price with zero surprise add-ons.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Plant-Safe Preparation</h3>
+            <p>We pre-water surrounding grass and flowerbeds, cover sensitive outlets, and apply biodegradable solutions.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Wash &amp; Walk-Through</h3>
+            <p>We deep-clean every inch and walk the property with you (or send before/after photos) to guarantee 100% satisfaction.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Trusted Locally</div>
+          <h2>Why 60+ Neighbors Rate Us 5.0 Stars</h2>
+        </div>
+        <div class="grid-3">
+          <div class="review-card">
+            <div>
+              <div class="review-top">
+                <span class="stars">★★★★★</span>
+                <span class="review-badge">Google Review</span>
+              </div>
+              <p class="review-text" style="margin-top:12px;">
+                “Best power washing I have ever experienced! Made our very old fence look almost brand new.”
+              </p>
+            </div>
+            <div class="review-author">— B. J. · Houston, TX</div>
+          </div>
+          <div class="review-card">
+            <div>
+              <div class="review-top">
+                <span class="stars">★★★★★</span>
+                <span class="review-badge">Nextdoor Favorite</span>
+              </div>
+              <p class="review-text" style="margin-top:12px;">
+                “Martin goes above and beyond—cleaned our desperately-needed gutters and driveway with zero mess left behind.”
+              </p>
+            </div>
+            <div class="review-author">— A. M. · Katy, TX</div>
+          </div>
+          <div class="review-card">
+            <div>
+              <div class="review-top">
+                <span class="stars">★★★★★</span>
+                <span class="review-badge">Google Review</span>
+              </div>
+              <p class="review-text" style="margin-top:12px;">
+                “Reasonably priced and great guy to work with. Will definitely use Five Star again!”
+              </p>
+            </div>
+            <div class="review-author">— J. B. · Katy, TX</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" style="background: var(--surface-alt);" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">FAQ</div>
+          <h2>Common Questions Answered</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button class="faq-q">Will pressure washing damage my house siding or plants? <span>+</span></button>
+            <div class="faq-a">Never. We use true low-pressure soft washing on siding, trim, and roofs—about the pressure of a garden hose—paired with plant-safe solutions and thorough pre-wetting.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">Do I need to be home when you arrive? <span>+</span></button>
+            <div class="faq-a">No! As long as outdoor spigots are turned on and windows/doors are closed, we can wash everything and send crisp before/after photos with your digital invoice.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">Are you licensed and insured in Alabama? <span>+</span></button>
+            <div class="faq-a">Yes, Five Star Pressure Washer Services LLC is fully licensed and carries full liability coverage for residential and commercial properties.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="areas" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Service Areas</div>
+          <h2>Serving Katy & Houston, TX &amp; Surrounding Areas</h2>
+        </div>
+        <div class="areas-wrap">
+          <span class="area-chip">📍 Wetumpka, AL</span>
+          <span class="area-chip">📍 Montgomery, AL</span>
+          <span class="area-chip">📍 Prattville, AL</span>
+          <span class="area-chip">📍 Millbrook, AL</span>
+          <span class="area-chip">📍 Pike Road, AL</span>
+          <span class="area-chip">📍 Tallassee, AL</span>
+          <span class="area-chip">📍 Eclectic &amp; Lake Martin</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container reveal">
+      <div class="cta-band">
+        <h2>Ready to Bring Back Your Home's Shine?</h2>
+        <p>Call (832) 404-6542 or lock in your multi-service discount online today.</p>
+        <p style="font-size:13px; color:#BAE6FD; margin-top:-12px; margin-bottom:20px;">✨ Website Preview Note: Colors, photos, service prices &amp; wording can all be 100% customized to match your exact preferences.</p>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
+          <a href="tel:+18324046542" class="btn-primary">Call (832) 404-6542</a>
+          <a href="#quote" class="btn-secondary">Request Free Quote</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>Five Star Pressure Washer Services LLC</strong> · Katy & Houston, TX
+      </div>
+      <div>
+        Mon–Sat · <a href="tel:+18324046542" style="text-decoration:underline;">(832) 404-6542</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a href="tel:+18324046542" class="m-call">📞 Call Now</a>
+    <a href="#quote" class="m-quote">Free Estimate</a>
+  </div>
+
+  <script>
+    // Before/After Interactive Slider
+    const baRange = document.getElementById('baRange');
+    const baAfterWrap = document.getElementById('baAfterWrap');
+    const baDivider = document.getElementById('baDivider');
+    const baHandle = document.getElementById('baHandle');
+
+    const updateSlider = (val) => {
+      baAfterWrap.style.clipPath = `inset(0 0 0 ${val}%)`;
+      baDivider.style.left = `${val}%`;
+      baHandle.style.left = `${val}%`;
+    };
+    baRange.addEventListener('input', (e) => updateSlider(e.target.value));
+
+    // Multi-Select Bundle Estimator
+    const tiles = document.querySelectorAll('.calc-tile');
+    const estSummary = document.getElementById('estSummary');
+    const estRange = document.getElementById('estRange');
+    const bundleBadge = document.getElementById('bundleBadge');
+
+    const recalc = () => {
+      const active = [...tiles].filter(t => t.classList.contains('active'));
+      if (active.length === 0) {
+        estSummary.textContent = 'Select at least 1 surface above';
+        estRange.textContent = '$0';
+        bundleBadge.style.display = 'none';
+        return;
+      }
+      const baseSum = active.reduce((sum, t) => sum + parseInt(t.dataset.price, 10), 0);
+      const hasDiscount = active.length >= 2;
+      const finalMid = hasDiscount ? Math.round(baseSum * 0.85) : baseSum;
+      const low = Math.round((finalMid * 0.9) / 5) * 5;
+      const high = Math.round((finalMid * 1.15) / 5) * 5;
+      const names = active.map(t => t.querySelector('.calc-tile-name').textContent).join(' + ');
+
+      bundleBadge.style.display = hasDiscount ? 'inline-block' : 'none';
+      estSummary.textContent = `${active.length} Service${active.length > 1 ? 's' : ''} · ${names}`;
+      estRange.textContent = `$${low} – $${high}`;
+    };
+
+    tiles.forEach(t => {
+      t.addEventListener('click', () => {
+        t.classList.toggle('active');
+        recalc();
+      });
+    });
+
+    // Form submit
+    document.getElementById('quoteForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('quoteSuccess').style.display = 'block';
+    });
+
+    // FAQ
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.parentElement.classList.toggle('open');
+      });
+    });
+
+    // Countup & Reveal
+    let counted = false;
+    const runCountups = () => {
+      if (counted) return;
+      counted = true;
+      document.querySelectorAll('.countup').forEach(el => {
+        const target = parseFloat(el.dataset.target);
+        const decimals = parseInt(el.dataset.decimals || '0', 10);
+        const duration = 1100;
+        const start = performance.now();
+        const step = (now) => {
+          const progress = Math.min((now - start) / duration, 1);
+          const ease = 1 - Math.pow(1 - progress, 3);
+          el.textContent = (target * ease).toFixed(decimals);
+          if (progress < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          if (entry.target.classList.contains('stats-strip')) {
+            runCountups();
+          }
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

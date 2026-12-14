@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>BenFix Handyman · Harker Heights &amp; Killeen, TX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAFAF9; --surface: #FFFFFF; --surface-alt: #F5F5F4;
+      --ink: #1C1917; --ink-muted: #57534E; --line: #E7E5E4;
+      --amber: #D97706; --amber-dark: #B45309; --amber-soft: #FEF3C7;
+      --slate: #1E293B; --gold: #F59E0B; --shadow: 0 20px 44px -16px rgba(28,25,23,0.16);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
+    h1, h2, h3, .brand, .stat-num { font-family: 'Plus Jakarta Sans', sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .demo-banner { background: #0F172A; color: #CBD5E1; font-size: 12px; padding: 8px 18px; display: flex; justify-content: space-between; align-items: center; }
+    .demo-banner strong { color: #FBBF24; }
+    header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .nav-inner { max-width: 1140px; margin: 0 auto; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
+    .brand-badge { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, #D97706, #1E293B); display: grid; place-items: center; color: #fff; }
+    .brand-sub { display: block; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700; color: var(--amber); text-transform: uppercase; }
+    .nav-cta { background: var(--amber); color: #fff; font-weight: 700; font-size: 13.5px; padding: 10px 18px; border-radius: 11px; }
+    @media (min-width: 820px) { body { padding-bottom: 0; } }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+    .hero { background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%); color: #fff; padding: 48px 0 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center; }
+    @media (min-width: 900px) { .hero { padding: 68px 0 84px; } .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 48px; } }
+    .hero-media { position: relative; border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.18); margin-bottom: 20px; }
+    .hero-media img { width: 100%; height: auto; display: block; object-fit: cover; max-height: 350px; }
+    .hero-cap { position: absolute; left: 14px; bottom: 14px; background: rgba(15,23,42,0.88); color: #fff; padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; }
+    .rating-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.1); padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; margin-bottom: 14px; }
+    .stars { color: var(--gold); }
+    .hero h1 { font-size: clamp(30px, 4.5vw, 46px); line-height: 1.13; font-weight: 800; margin-bottom: 14px; }
+    .hero h1 span { color: #FBBF24; }
+    .hero p { font-size: 16px; color: #CBD5E1; margin-bottom: 24px; }
+    .btn-primary { display: inline-flex; align-items: center; justify-content: center; background: var(--amber); color: #fff; font-weight: 700; font-size: 15px; padding: 14px 24px; border-radius: 12px; border: none; cursor: pointer; }
+    .btn-secondary { display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.1); color: #fff; font-weight: 600; font-size: 15px; padding: 14px 22px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.22); }
+    .quote-card { background: #fff; color: var(--ink); border-radius: 22px; padding: 28px; box-shadow: 0 28px 60px -14px rgba(0,0,0,0.5); }
+    .quote-card h2 { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 11.5px; font-weight: 700; color: var(--ink-muted); margin-bottom: 4px; text-transform: uppercase; }
+    .form-control { width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; background: #FAFAF9; }
+    .quote-success { display: none; background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; padding: 12px; border-radius: 10px; font-size: 13px; margin-top: 10px; }
+
+    section { padding: 60px 0; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 720px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+    .card h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--ink-muted); }
+    .cta-band { background: linear-gradient(135deg, #1E293B, #B45309); color: #fff; border-radius: 24px; padding: 44px 24px; text-align: center; margin: 16px 0 48px; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: 13.5px; color: var(--ink-muted); }
+    .mobile-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--line); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; z-index: 60; }
+    @media (min-width: 820px) { .mobile-bar { display: none; } }
+    .mobile-bar a { text-align: center; padding: 12px; border-radius: 10px; font-weight: 700; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <span><strong>PREVIEW DEMO</strong> · 100% Customizable to Your Photos, Pricing &amp; Wishes</span>
+    <span>Harker Heights, TX · 5.0★ (70+ Reviews)</span>
+  </div>
+  <header>
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge">🛠️</span>
+        <span>BenFix Handyman<span class="brand-sub">Harker Heights &amp; Killeen, TX</span></span>
+      </a>
+      <a href="tel:+12104191789" class="nav-cta">📞 (210) 419-1789</a>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-media">
+            <img src="benfix-hero.png" alt="BenFix Handyman home repair in Harker Heights" />
+            <span class="hero-cap">⚡ Open 24/7 · Ranked #1 in Harker Heights</span>
+          </div>
+          <div class="rating-pill"><span class="stars">★★★★★</span><span>5.0 Rating · 70+ Local Homeowner Reviews</span></div>
+          <h1>Home Repairs Done Right <span>On the First Visit.</span></h1>
+          <p>Drywall patching, fixture mounting, door &amp; cabinet installs, painting, and 24/7 emergency home fixes across Harker Heights, Killeen, and Fort Cavazos.</p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="tel:+12104191789" class="btn-primary">Call (210) 419-1789</a>
+            <a href="#quote" class="btn-secondary">Request Fast Quote</a>
+          </div>
+        </div>
+        <div class="quote-card" id="quote">
+          <h2>Book BenFix Today</h2>
+          <p style="font-size:13.5px; color:var(--ink-muted); margin-bottom:14px;">Fast response 7 days a week across Bell County.</p>
+          <form id="quoteForm">
+            <div class="form-group"><label>Name</label><input class="form-control" type="text" placeholder="Your Name" required /></div>
+            <div class="form-group"><label>Phone</label><input class="form-control" type="tel" placeholder="(254) 555-0144" required /></div>
+            <div class="form-group"><label>Project Type</label>
+              <select class="form-control">
+                <option>Fixture / Fan / TV Mounting</option>
+                <option>Drywall &amp; Interior Painting</option>
+                <option>Door, Trim &amp; Cabinet Repair</option>
+                <option>24/7 Emergency Home Fix</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%">Send Fix Request</button>
+            <div class="quote-success" id="quoteSuccess"><strong>Demo Sent!</strong> On the live site, this notifies Ben directly by SMS &amp; email.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="container">
+        <h2 style="font-size:30px; margin-bottom:24px;">Trusted For Every To-Do List Item</h2>
+        <div class="grid-3">
+          <div class="card"><h3>🔧 Installations &amp; Mounting</h3><p>Ceiling fans, lighting, TVs, shelving, smart locks, and kitchen/bath hardware installed level and secure.</p></div>
+          <div class="card"><h3>🎨 Drywall, Patch &amp; Paint</h3><p>Seamless drywall repairs, texture matching, trim work, and clean interior touch-ups.</p></div>
+          <div class="card"><h3>🚪 Doors, Locks &amp; Carpentry</h3><p>Sticking doors, cabinet alignment, weatherstripping, and general rental turnover punch-lists.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container reveal">
+      <div class="cta-band">
+        <h2 style="font-size:30px; margin-bottom:10px;">Need a Reliable Handyman in Harker Heights or Killeen?</h2>
+        <p style="color:#FDE68A; margin-bottom:18px;">Call (210) 419-1789 anytime — Open 24 hours, 7 days a week.</p>
+        <p style="font-size:13px; color:#FEF3C7; margin-bottom:20px;">✨ Website Preview Note: Colors, photos, pricing &amp; wording can all be 100% customized to match your exact preferences.</p>
+        <a href="tel:+12104191789" class="btn-primary">Call (210) 419-1789</a>
+      </div>
+    </div>
+  </main>
+  <footer><div class="container"><strong>BenFix</strong> · 1315 Roma St, Harker Heights, TX 76548 · (210) 419-1789</div></footer>
+  <div class="mobile-bar">
+    <a href="tel:+12104191789" style="background:var(--slate); color:#fff;">📞 Call Now</a>
+    <a href="#quote" style="background:var(--amber); color:#fff;">Free Quote</a>
+  </div>
+  <script>
+    document.getElementById('quoteForm').addEventListener('submit', e => { e.preventDefault(); document.getElementById('quoteSuccess').style.display='block'; });
+    const ob = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => ob.observe(el));
+  </script>
+</body>
+</html>

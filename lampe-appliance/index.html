@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lampe Appliance Service · Cedar Rapids, IA · Since 1968</title>
+<meta name="description" content="Family-run appliance repair in Cedar Rapids since 1968. Three generations, 215+ reviews, in-home service on refrigerators, washers, dryers, ranges and dishwashers." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF8F1; --paper:#fff; --parch:#F2EBDB;
+    --forest:#123B2F; --forest-2:#1B5443; --ink:#16211D; --ink-2:#54635C;
+    --brass:#A8823B; --brass-lt:#D8B76A; --line:#E3DAC7; --radius:16px;
+    --shadow:0 26px 54px -26px rgba(18,59,47,.32);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;overflow-x:hidden;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.14;letter-spacing:-.015em}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .container{max-width:1150px;margin:0 auto;padding:0 20px}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+  .reveal.visible{opacity:1;transform:none}
+
+  .preview-bar{background:var(--forest);color:#CBDDD5;font-size:12px;padding:9px 18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px}
+  .preview-bar b{color:var(--brass-lt);letter-spacing:.05em}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(251,248,241,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{max-width:1150px;margin:0 auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .logo{display:flex;align-items:center;gap:12px}
+  .crest{width:46px;height:46px;border:1.5px solid var(--brass);border-radius:50%;display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:19px;font-weight:800;color:var(--forest);background:radial-gradient(circle at 30% 25%,#fff,#F0E6D0)}
+  .logo .word{font-family:'Playfair Display',serif;font-size:20px;font-weight:800;letter-spacing:.11em;line-height:1;color:var(--forest)}
+  .logo .est{display:block;font-size:9.5px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--brass);margin-top:5px}
+  .nav-links{display:none;gap:26px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+  .nav-links a:hover{color:var(--forest)}
+  .nav-call{background:var(--forest);color:#fff;padding:11px 18px;border-radius:8px;font-weight:700;font-size:13.5px;white-space:nowrap}
+  .nav-call:hover{background:var(--forest-2)}
+  @media(min-width:880px){.nav-links{display:flex}body{padding-bottom:0}}
+
+  .hero{background:linear-gradient(180deg,#F7F1E4,var(--cream));border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;gap:34px;padding:38px 0 56px}
+  @media(min-width:960px){.hero-grid{grid-template-columns:1.06fr .94fr;gap:54px;align-items:center;padding:60px 0 74px}}
+  .badge{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:2px;padding:7px 14px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+  .hero h1{font-size:clamp(36px,5.8vw,62px);margin:20px 0 16px;color:var(--forest)}
+  .hero h1 span{font-style:italic}
+  .hero .lede{font-size:16.5px;color:var(--ink-2);max-width:520px}
+  .rule{width:64px;height:2px;background:var(--brass);margin:22px 0}
+  .stars-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13px;color:var(--ink-2);font-weight:600}
+  .stars{color:var(--brass);letter-spacing:2px;font-size:14px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 18px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 24px;border-radius:8px;font-weight:700;font-size:14.5px;border:none;cursor:pointer;transition:.16s}
+  .btn-dark{background:var(--forest);color:#fff}
+  .btn-dark:hover{background:var(--forest-2);transform:translateY(-2px)}
+  .btn-line{border:1.5px solid rgba(18,59,47,.3);color:var(--forest);background:transparent}
+  .btn-line:hover{border-color:var(--forest)}
+  .micro{font-size:12.5px;color:#7C8A83;display:flex;flex-wrap:wrap;gap:8px 16px}
+  .micro span:before{content:"·";color:var(--brass);margin-right:7px;font-weight:900}
+
+  .hero-photo{border-radius:14px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);position:relative}
+  .hero-photo img{width:100%;aspect-ratio:3/2;object-fit:cover}
+  .photo-cap{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 13px;background:linear-gradient(transparent,rgba(10,28,22,.88));color:#EAF3EE;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+  .sample{font-size:11px;color:#9A9384;margin-top:8px;text-align:right}
+
+  .strip{background:var(--forest);color:#fff;padding:26px 0}
+  .strip-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 10px;text-align:center}
+  @media(min-width:760px){.strip-grid{grid-template-columns:repeat(4,1fr)}}
+  .sn{font-family:'Playfair Display',serif;font-size:32px;line-height:1;color:#fff}
+  .sn span{color:var(--brass-lt);font-size:22px}
+  .sl{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#9FBDb0;margin-top:7px;font-weight:700}
+
+  section{padding:64px 0}
+  .eyebrow{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin-bottom:10px}
+  .sec-head{max-width:640px;margin-bottom:34px}
+  .sec-head h2{font-size:clamp(27px,4vw,40px);color:var(--forest);margin-bottom:10px}
+  .sec-head p{color:var(--ink-2)}
+
+  .timeline{position:relative;display:grid;gap:0}
+  .tl-item{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:0 0 30px;position:relative}
+  .tl-item:before{content:"";position:absolute;left:31px;top:46px;bottom:0;width:1px;background:var(--line)}
+  .tl-item:last-child:before{display:none}
+  .tl-year{width:64px;height:34px;border:1px solid var(--brass);background:#fff;display:grid;place-items:center;font-family:'Playfair Display',serif;font-weight:800;font-size:14px;color:var(--forest);z-index:1}
+  .tl-body h3{font-size:19px;margin-bottom:4px;color:var(--forest)}
+  .tl-body p{font-size:14.5px;color:var(--ink-2)}
+  @media(min-width:820px){
+    .timeline{grid-template-columns:1fr 1fr;gap:0 46px}
+    .tl-item:nth-child(3):before{display:none}
+    .tl-item:nth-child(4):before{display:none}
+  }
+
+  .grid-3{display:grid;gap:18px;grid-template-columns:1fr}
+  @media(min-width:640px){.grid-3{grid-template-columns:1fr 1fr}}
+  @media(min-width:980px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;transition:.18s}
+  .card:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+  .card .k{font-family:'Playfair Display',serif;font-size:15px;color:var(--brass);font-weight:700;margin-bottom:8px}
+  .card h3{font-size:17.5px;margin-bottom:6px;color:var(--forest)}
+  .card p{font-size:14px;color:var(--ink-2)}
+
+  .split{display:grid;gap:30px}
+  @media(min-width:920px){.split{grid-template-columns:1fr 1fr;gap:48px;align-items:center}}
+  .promise{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;box-shadow:var(--shadow)}
+  .promise h3{font-size:22px;color:var(--forest);margin-bottom:14px}
+  .promise ul{list-style:none;display:grid;gap:16px}
+  .promise li{padding-left:34px;position:relative;font-size:14.5px;color:var(--ink-2)}
+  .promise li b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+  .promise li:before{content:"✓";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--parch);color:var(--forest);display:grid;place-items:center;font-size:12px;font-weight:900}
+
+  .parts{background:var(--parch);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px}
+  .chip-d{background:#fff;border:1px solid var(--line);border-radius:4px;padding:8px 13px;font-size:12.5px;font-weight:600;color:#41514A}
+
+  .revs{display:grid;gap:16px;grid-template-columns:1fr}
+  @media(min-width:880px){.revs{grid-template-columns:repeat(3,1fr)}}
+  .rev{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;position:relative}
+  .rev:before{content:"“";position:absolute;top:6px;right:18px;font-family:'Playfair Display',serif;font-size:52px;color:var(--parch);line-height:1}
+  .rev .stars{font-size:13px;margin-bottom:10px}
+  .rev p{font-size:14.5px;color:#3D4C46;position:relative;z-index:1}
+  .rev .who{margin-top:14px;font-size:12.5px;font-weight:700;color:var(--forest)}
+  .rev .who span{display:block;font-weight:500;color:#8B968F;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;margin-top:2px}
+
+  .book{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:var(--shadow)}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8B968F;margin-bottom:5px}
+  .field input,.field select,.field textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:7px;font-family:inherit;font-size:14px;background:#FCFAF4;color:var(--ink)}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid rgba(168,130,59,.45);background:#fff}
+  .two{display:grid;gap:12px}
+  @media(min-width:520px){.two{grid-template-columns:1fr 1fr}}
+  .ok{display:none;background:#EEF6F1;border:1px solid #BFDCCB;color:#1D5B3E;padding:13px;border-radius:8px;font-size:13px;margin-top:12px}
+  .ok b{display:block;margin-bottom:2px}
+
+  .band{background:linear-gradient(135deg,var(--forest),#0C2A21);color:#fff;border-radius:14px;padding:46px 26px;text-align:center}
+  .band h2{font-size:clamp(27px,4.2vw,40px);margin-bottom:12px}
+  .band p{color:#B9D2C7;max-width:520px;margin:0 auto 22px}
+  .band .btn{background:var(--brass);color:#16211D}
+  .band .note{font-size:11.5px;color:#8AA79B;margin-top:20px}
+
+  footer{background:#0E2A22;color:#9DB8AC;padding:36px 0 46px;font-size:13.5px;margin-top:64px}
+  .fgrid{display:grid;gap:22px}
+  @media(min-width:760px){.fgrid{grid-template-columns:1.2fr 1fr 1fr}}
+  footer h4{color:#fff;font-family:'Playfair Display',serif;font-size:16px;margin-bottom:8px}
+  footer a{color:#CFE1D9}
+  footer .fine{font-size:11px;color:#6E887D;border-top:1px solid #1B3B31;margin-top:22px;padding-top:15px;line-height:1.6}
+
+  .mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(251,248,241,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .mobile-bar a{text-align:center;padding:13px;border-radius:8px;font-weight:700;font-size:14px}
+  .mb-call{background:var(--forest);color:#fff}
+  .mb-book{background:var(--brass);color:#16211D}
+  @media(min-width:880px){.mobile-bar{display:none}}
+</style>
+</head>
+<body>
+
+<div class="preview-bar">
+  <span><b>PREVIEW</b> &nbsp;Sample photos &amp; wording — every detail can be replaced with your own.</span>
+  <span>Cedar Rapids, Iowa · Est. 1968</span>
+</div>
+
+<header>
+  <div class="nav">
+    <a href="#top" class="logo">
+      <span class="crest">L</span>
+      <span>
+        <span class="word">LAMPE</span>
+        <span class="est">Appliance Service · Est. 1968</span>
+      </span>
+    </a>
+    <nav class="nav-links">
+      <a href="#story">Our Story</a>
+      <a href="#service">What We Service</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#book">Request Service</a>
+    </nav>
+    <a href="tel:+13193633826" class="nav-call">(319) 363-3826</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">Family owned since 1968</div>
+        <h1>Three generations,<br><span>one repair shop.</span></h1>
+        <div class="rule"></div>
+        <p class="lede">Ken Lampe started fixing appliances after his shift at Quaker Oats. Fifty-seven years later his sons are still making house calls across Cedar Rapids — same family, same phone number, same answer: we'll fix it if it can be fixed.</p>
+        <div class="stars-row"><span class="stars">★★★★★</span> <b>4.8</b> from 215+ Google reviews — the most-reviewed appliance shop in the city</div>
+        <div class="btns">
+          <a href="tel:+13193633826" class="btn btn-dark">📞 Call (319) 363-3826</a>
+          <a href="#book" class="btn btn-line">Request a service call</a>
+        </div>
+        <div class="micro">
+          <span>In-home service</span>
+          <span>Parts counter</span>
+          <span>Mon–Fri 9–5</span>
+        </div>
+      </div>
+      <div>
+        <div class="hero-photo">
+          <img src="lampe-hero.jpg" alt="Technician servicing a refrigerator in a repair shop" />
+          <span class="photo-cap">210 29th St NE · Cedar Rapids</span>
+        </div>
+        <p class="sample">Sample photo — yours goes here.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="container strip-grid">
+      <div><div class="sn">1968</div><div class="sl">Founded in Cedar Rapids</div></div>
+      <div><div class="sn">3<span>rd</span></div><div class="sl">Generation in the shop</div></div>
+      <div><div class="sn">215<span>+</span></div><div class="sl">Google reviews · 4.8★</div></div>
+      <div><div class="sn">1<span> day</span></div><div class="sl">Typical scheduling</div></div>
+    </div>
+  </div>
+
+  <section id="story" class="reveal">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">Our story</div>
+        <h2>Fifty-seven years of the same address</h2>
+        <p>Nothing about this business moved out of the neighborhood. That's the whole reason people call back.</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-year">1968</div>
+          <div class="tl-body">
+            <h3>From the kitchen table</h3>
+            <p>Ken Lampe starts repairing appliances part-time after his shift at Quaker Oats. Word spreads fast enough that it soon becomes the family's full-time trade.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1986</div>
+          <div class="tl-body">
+            <h3>John joins the route</h3>
+            <p>Ken's son John comes on full-time and grows into the refrigerator specialist — the reason a lot of parts live on the truck instead of in a warehouse.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2002</div>
+          <div class="tl-body">
+            <h3>Doug comes home</h3>
+            <p>After Iowa State and a decade in trucking, Doug joins the business. Three Lamps, each a third owner, decisions made together around the workbench.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">TODAY</div>
+          <div class="tl-body">
+            <h3>Same shop, next generation</h3>
+            <p>John and Doug run most of the service calls while Ken still works the shop counter most days. Long-standing customers are less a statistic than the business plan.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="service" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)" class="reveal">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">In-home service</div>
+        <h2>What we repair</h2>
+        <p>One visit usually settles it. If a part has to be ordered, you'll know the price and the lead time before we leave the driveway.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card"><div class="k">Kitchen</div><h3>Refrigerators &amp; freezers</h3><p>Warm boxes, dead ice makers, frozen cabinets, failed compressors. John's specialty, and the reason stocked parts come with him.</p></div>
+        <div class="card"><div class="k">Laundry</div><h3>Washers</h3><p>Top and front load. Drain pumps, belts, door boots, control boards, and washer floods nobody wants to think about.</p></div>
+        <div class="card"><div class="k">Laundry</div><h3>Dryers</h3><p>No heat, no tumble, sensor faults, and vents that need a look before they become a fire risk.</p></div>
+        <div class="card"><div class="k">Kitchen</div><h3>Ovens &amp; ranges</h3><p>Igniters, bake and broil elements, thermostats, and gas odours diagnosed properly rather than guessed at.</p></div>
+        <div class="card"><div class="k">Kitchen</div><h3>Dishwashers</h3><p>Not filling, not draining, leaking at the door, or leaving grit on the glasses.</p></div>
+        <div class="card"><div class="k">Kitchen</div><h3>Microwaves &amp; more</h3><p>Built-in microwaves, range hoods, trash compactors and disposers — if it's an appliance, ask.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="container split">
+      <div class="promise">
+        <h3>Why neighbors keep calling back</h3>
+        <ul>
+          <li><b>Parts on the truck</b>Scheduled jobs arrive with the parts that actually fail. Fewer return trips, fewer days without a fridge.</li>
+          <li><b>An honest verdict</b>If the repair costs more than the machine is worth, we'll say so — and tell you what to buy instead.</li>
+          <li><b>The same faces</b>John, Doug and Jared. You'll know who's coming and they'll know your machine.</li>
+          <li><b>A real parts counter</b>Belts, filters and components over the counter at 210 29th St NE for the do-it-yourself crowd.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="sec-head" style="margin-bottom:18px">
+          <div class="eyebrow">Reviews</div>
+          <h2>A 33-year-old Maytag, still going</h2>
+          <p>“Very punctual, thorough and efficient. The cost was more than reasonable because it saved me from replacing it.” That's the review every repair shop wants on the wall — and it's typical of the ones left here.</p>
+        </div>
+        <div class="chips">
+          <span class="chip-d">Whirlpool</span><span class="chip-d">Maytag</span><span class="chip-d">Speed Queen</span>
+          <span class="chip-d">GE</span><span class="chip-d">LG</span><span class="chip-d">Samsung</span>
+          <span class="chip-d">KitchenAid</span><span class="chip-d">Frigidaire</span><span class="chip-d">Bosch</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="parts reveal">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">Parts counter</div>
+        <h2>Fixing it yourself? Start here.</h2>
+        <p>Common parts for washers, dryers and refrigerators are stocked at the shop. Call ahead with the model number and we'll tell you whether it's on the shelf and what it costs.</p>
+      </div>
+      <div class="chips">
+        <span class="chip-d">Drain pumps</span><span class="chip-d">Drive belts</span><span class="chip-d">Dryer heating elements</span>
+        <span class="chip-d">Water inlet valves</span><span class="chip-d">Ice maker kits</span><span class="chip-d">Door seals</span>
+        <span class="chip-d">Thermostats</span><span class="chip-d">Igniters</span><span class="chip-d">Filters</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" class="reveal">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">From the neighborhood</div>
+        <h2>What Cedar Rapids says</h2>
+      </div>
+      <div class="revs">
+        <div class="rev">
+          <div class="stars">★★★★★</div>
+          <p>“Home Appliance Center recommended Lampe for our 33 year old Maytag. Punctual, thorough, and the cost was far less than replacing it.”</p>
+          <div class="who">Google review<span>Cedar Rapids, IA</span></div>
+        </div>
+        <div class="rev">
+          <div class="stars">★★★★★</div>
+          <p>“Used them for decades. Always friendly, always on time, always professional. I recommend them to anyone who asks.”</p>
+          <div class="who">Google review<span>Cedar Rapids, IA</span></div>
+        </div>
+        <div class="rev">
+          <div class="stars">★★★★★</div>
+          <p>“John fixed our dishwasher, then came back the same day with the part he needed and explained everything he was doing.”</p>
+          <div class="who">Google review<span>Cedar Rapids, IA</span></div>
+        </div>
+      </div>
+      <p style="font-size:11.5px;color:#9A9384;margin-top:14px">Quotes shortened from public Google reviews. Numbers vary by platform (215 on Google, 252 across directories).</p>
+    </div>
+  </section>
+
+  <section id="book" style="background:#fff;border-top:1px solid var(--line)" class="reveal">
+    <div class="container split">
+      <div>
+        <div class="sec-head" style="margin-bottom:16px">
+          <div class="eyebrow">Request service</div>
+          <h2>Tell us what's broken</h2>
+          <p>Leave the details and a number. Doug schedules the calls, usually same or next day. The phone still works too — that's how most of the neighborhood does it.</p>
+        </div>
+        <p style="font-size:14px;color:var(--ink-2)"><b style="color:var(--forest)">Phone</b> · <a href="tel:+13193633826" style="color:var(--brass);font-weight:700">(319) 363-3826</a><br>
+        <b style="color:var(--forest)">Email</b> · lampeappliance@gmail.com<br>
+        <b style="color:var(--forest)">Shop</b> · 210 29th St NE, Cedar Rapids, IA 52402</p>
+      </div>
+      <div class="book">
+        <form id="svcForm">
+          <div class="two">
+            <div class="field"><label>Name</label><input type="text" placeholder="Marilyn Erb" required></div>
+            <div class="field"><label>Phone</label><input type="tel" placeholder="(319) 555-0174" required></div>
+          </div>
+          <div class="two">
+            <div class="field"><label>Appliance</label>
+              <select><option>Refrigerator</option><option>Washer</option><option>Dryer</option><option>Oven / Range</option><option>Dishwasher</option><option>Microwave</option><option>Other</option></select>
+            </div>
+            <div class="field"><label>Brand / age</label><input type="text" placeholder="Maytag, about 12 years"></div>
+          </div>
+          <div class="field"><label>What's happening?</label><textarea rows="3" placeholder="Freezer is fine but the fridge side is warm. Started yesterday."></textarea></div>
+          <button class="btn btn-dark" style="width:100%">Request my service call</button>
+          <div class="ok" id="svcOk"><b>Request received.</b> On the live site it emails the shop and can text Doug — no more morning answering-machine pile-up.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:8px" class="reveal">
+    <div class="container">
+      <div class="band">
+        <h2>If it can be fixed, it probably should be.</h2>
+        <p>Call (319) 363-3826 and leave a message if we're out on calls — messages get returned first thing in the morning.</p>
+        <a href="tel:+13193633826" class="btn">📞 Call the shop</a>
+        <p class="note">Website preview by LocalLift Studio · sample photography · fully customizable</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container fgrid">
+    <div>
+      <h4>Lampe Appliance Service</h4>
+      <p>210 29th St NE<br>Cedar Rapids, IA 52402</p>
+      <p style="margin-top:10px"><a href="tel:+13193633826">(319) 363-3826</a><br><a href="mailto:lampeappliance@gmail.com">lampeappliance@gmail.com</a></p>
+    </div>
+    <div>
+      <h4>Hours</h4>
+      <p>Monday–Friday · 9:00 AM – 5:00 PM<br>Closed weekends<br>Service calls scheduled through the day</p>
+    </div>
+    <div>
+      <h4>Service area</h4>
+      <p>Cedar Rapids · Marion · Hiawatha · Robins · North Liberty · Linn County</p>
+    </div>
+  </div>
+  <div class="container">
+    <p class="fine">Free design preview prepared by LocalLift Studio for Lampe Appliance Service. Photos are samples; address, phone and the 1968 founding details come from public listings and local press coverage; review quotes are shortened from public Google reviews. Nothing here is live and no obligation is implied.</p>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a href="tel:+13193633826" class="mb-call">📞 Call</a>
+  <a href="#book" class="mb-book">Request Service</a>
+</div>
+
+<script>
+  document.getElementById('svcForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('svcOk').style.display='block';});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.08});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

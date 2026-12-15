@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Florida Native Pool Care · Weekly Pool Service in Palm City, FL</title>
+<meta name="description" content="Weekly pool cleaning and pool care in Palm City, Stuart and Martin County. Balanced water, clean filters, honest reports after every visit. 5.0 stars." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand:#F6FBFA; --white:#fff; --mint:#E6F6F4; --teal:#0A4E56; --teal-2:#116B73;
+    --aqua:#14B8C4; --aqua-dk:#0E8F99; --coral:#FF715B; --ink:#0D2B2F; --ink-2:#4C6B6E;
+    --line:#D5EBE8; --radius:20px; --shadow:0 24px 50px -24px rgba(10,78,86,.28);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:'Inter',sans-serif;background:var(--sand);color:var(--ink);line-height:1.65;overflow-x:hidden;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  h1,h2,h3,.disp{font-family:'Outfit',sans-serif;font-weight:700;line-height:1.14;letter-spacing:-.02em}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .container{max-width:1160px;margin:0 auto;padding:0 20px}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+  .reveal.visible{opacity:1;transform:none}
+
+  .preview-bar{background:var(--teal);color:#BFE3E2;font-size:12px;padding:9px 18px;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between}
+  .preview-bar b{color:#7FE3E8;letter-spacing:.05em}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(246,251,250,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{max-width:1160px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .logo{display:flex;align-items:center;gap:11px}
+  .drop{width:42px;height:42px;border-radius:50% 50% 50% 4px;background:linear-gradient(140deg,var(--aqua),var(--teal));display:grid;place-items:center;color:#fff;font-size:19px;transform:rotate(-8deg)}
+  .logo .w{font-family:'Outfit',sans-serif;font-weight:800;font-size:17.5px;line-height:1.05}
+  .logo .s{display:block;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua-dk);margin-top:3px}
+  .nav-links{display:none;gap:26px;font-size:14px;font-weight:600;color:var(--ink-2)}
+  .nav-links a:hover{color:var(--aqua-dk)}
+  .nav-call{background:var(--aqua-dk);color:#fff;padding:11px 18px;border-radius:11px;font-weight:700;font-size:13.5px;white-space:nowrap}
+  .nav-call:hover{background:var(--teal)}
+  @media(min-width:880px){.nav-links{display:flex}body{padding-bottom:0}}
+
+  .hero{position:relative;overflow:hidden;padding:34px 0 54px;background:radial-gradient(900px 420px at 85% 0%,#DBF3F1,transparent 62%)}
+  .hero-grid{display:grid;gap:32px}
+  @media(min-width:960px){.hero-grid{grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:30px 0}}
+  .chip-top{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:12.5px;font-weight:700;color:var(--teal);box-shadow:0 8px 20px -16px rgba(10,78,86,.7)}
+  .chip-top .dot{width:8px;height:8px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 4px rgba(20,184,196,.2)}
+  .hero h1{font-size:clamp(34px,5.6vw,58px);margin:18px 0 14px;font-weight:800}
+  .hero h1 .hi{color:var(--aqua-dk)}
+  .hero .lede{font-size:16.5px;color:var(--ink-2);max-width:520px}
+  .rate{display:flex;align-items:center;gap:10px;margin:20px 0 22px;font-size:13.5px;color:var(--ink-2);font-weight:600}
+  .rate .stars{color:#FFB020;letter-spacing:2px;font-size:14px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 24px;border-radius:13px;font-weight:700;font-size:14.5px;border:none;cursor:pointer;transition:.16s}
+  .btn-aqua{background:linear-gradient(135deg,var(--aqua),var(--aqua-dk));color:#fff;box-shadow:0 16px 30px -16px rgba(14,143,153,.9)}
+  .btn-aqua:hover{transform:translateY(-2px)}
+  .btn-line{border:1.5px solid rgba(10,78,86,.22);color:var(--teal);background:#fff}
+  .btn-line:hover{border-color:var(--teal)}
+  .micro{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px;color:#5C7C7E;font-weight:600}
+  .micro span:before{content:"✓";color:var(--aqua-dk);font-weight:800;margin-right:6px}
+
+  .hero-photo{border-radius:24px;overflow:hidden;box-shadow:var(--shadow);border:1px solid #fff;position:relative}
+  .hero-photo img{width:100%;aspect-ratio:3/2;object-fit:cover}
+  .badge-float{position:absolute;right:14px;bottom:14px;background:rgba(255,255,255,.95);border-radius:14px;padding:10px 14px;box-shadow:0 12px 26px -12px rgba(10,78,86,.6);font-size:12px;font-weight:700;color:var(--teal)}
+  .badge-float b{display:block;font-family:'Outfit',sans-serif;font-size:17px;color:var(--aqua-dk);line-height:1.1}
+  .sample{font-size:11px;color:#88A5A6;margin-top:8px;text-align:right}
+
+  .factbar{background:var(--teal);color:#fff}
+  .fact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 10px;text-align:center;padding:26px 0}
+  @media(min-width:760px){.fact-grid{grid-template-columns:repeat(4,1fr)}}
+  .fn{font-family:'Outfit',sans-serif;font-size:30px;font-weight:800;line-height:1}
+  .fn span{color:#7FE3E8;font-size:20px}
+  .fl{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:#9CC8C8;margin-top:7px;font-weight:700}
+
+  section{padding:64px 0}
+  .eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua-dk);margin-bottom:9px}
+  .sec-head{max-width:640px;margin-bottom:32px}
+  .sec-head h2{font-size:clamp(27px,4vw,40px);margin-bottom:10px}
+  .sec-head p{color:var(--ink-2)}
+
+  .plans{display:grid;gap:18px;grid-template-columns:1fr}
+  @media(min-width:920px){.plans{grid-template-columns:repeat(3,1fr)}}
+  .plan{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;transition:.18s;position:relative;display:flex;flex-direction:column}
+  .plan:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .plan.best{border:2px solid var(--aqua);box-shadow:var(--shadow)}
+  .plan .tagbest{position:absolute;top:-12px;left:22px;background:var(--aqua-dk);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+  .plan .nm{font-family:'Outfit',sans-serif;font-size:20px;font-weight:800;margin-bottom:2px}
+  .plan .freq{font-size:12.5px;color:#7B999B;font-weight:600;margin-bottom:14px}
+  .plan .pr{font-family:'Outfit',sans-serif;font-size:38px;font-weight:800;line-height:1;color:var(--teal)}
+  .plan .pr small{font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;color:#7B999B;letter-spacing:.02em}
+  .plan ul{list-style:none;display:grid;gap:9px;font-size:13.5px;color:#3E5F62;margin:18px 0 20px}
+  .plan li:before{content:"✓";color:var(--aqua-dk);font-weight:900;margin-right:8px}
+  .plan .btn{width:100%;margin-top:auto;font-size:13.5px;padding:13px}
+  .plans-note{font-size:12px;color:#88A5A6;margin-top:16px}
+
+  .grid-2{display:grid;gap:16px;grid-template-columns:1fr}
+  @media(min-width:720px){.grid-2{grid-template-columns:1fr 1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+  .card h3{font-size:17.5px;margin-bottom:6px}
+  .card p{font-size:14px;color:var(--ink-2)}
+  .ico{width:42px;height:42px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:20px;margin-bottom:12px}
+
+  .rescue{background:linear-gradient(135deg,#0A4E56,#0E6E73);color:#fff;border-radius:24px;padding:36px 26px;display:grid;gap:24px;align-items:center}
+  @media(min-width:900px){.rescue{grid-template-columns:1.1fr .9fr;padding:44px 40px}}
+  .rescue h2{font-size:clamp(26px,3.8vw,38px);margin-bottom:12px}
+  .rescue p{color:#BFE3E2;max-width:460px}
+  .rescue .steps{display:grid;gap:12px}
+  .rstep{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:14px 16px;display:flex;gap:13px;align-items:flex-start}
+  .rstep .num{font-family:'Outfit',sans-serif;font-weight:800;color:#7FE3E8;font-size:16px;min-width:20px}
+  .rstep b{display:block;font-size:14px;margin-bottom:1px}
+  .rstep span{font-size:12.5px;color:#A9D2D1}
+
+  .owner{display:grid;gap:28px}
+  @media(min-width:900px){.owner{grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center}}
+  .owner-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:var(--shadow)}
+  .owner-card .init{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--aqua),var(--teal));color:#fff;display:grid;place-items:center;font-family:'Outfit',sans-serif;font-size:24px;font-weight:800;margin-bottom:14px}
+  .owner-card h3{font-size:22px;margin-bottom:4px}
+  .owner-card .role{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--aqua-dk);margin-bottom:14px}
+  .owner-card p{font-size:14.5px;color:var(--ink-2)}
+
+  .revs{display:grid;gap:16px;grid-template-columns:1fr}
+  @media(min-width:880px){.revs{grid-template-columns:repeat(3,1fr)}}
+  .rev{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+  .rev .stars{color:#FFB020;letter-spacing:2px;font-size:13px;margin-bottom:10px}
+  .rev p{font-size:14.5px;color:#31565A}
+  .rev .who{margin-top:14px;font-size:12.5px;font-weight:700;color:var(--teal)}
+  .rev .who span{display:block;font-weight:500;color:#88A5A6;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+
+  .quote-wrap{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--shadow);display:grid;gap:28px}
+  @media(min-width:900px){.quote-wrap{grid-template-columns:.85fr 1.15fr;padding:36px;gap:44px}}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#88A5A6;margin-bottom:5px}
+  .field input,.field select,.field textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:11px;font-family:inherit;font-size:14px;background:#F4FBFA;color:var(--ink)}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid rgba(20,184,196,.5);background:#fff}
+  .two{display:grid;gap:12px}
+  @media(min-width:520px){.two{grid-template-columns:1fr 1fr}}
+  .ok{display:none;background:#E9F8F7;border:1px solid #A9E3E3;color:#0A5A60;padding:13px;border-radius:11px;font-size:13px;margin-top:12px}
+  .ok b{display:block;margin-bottom:2px}
+
+  footer{background:#0A3E45;color:#9DC3C3;padding:36px 0 46px;font-size:13.5px;margin-top:64px}
+  .fgrid{display:grid;gap:22px}
+  @media(min-width:760px){.fgrid{grid-template-columns:1.2fr 1fr 1fr}}
+  footer h4{color:#fff;font-family:'Outfit',sans-serif;font-size:16px;margin-bottom:8px}
+  footer a{color:#CFE7E6}
+  footer .fine{font-size:11px;color:#6E9296;border-top:1px solid #14515A;margin-top:22px;padding-top:15px;line-height:1.6}
+
+  .mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(246,251,250,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .mobile-bar a{text-align:center;padding:13px;border-radius:12px;font-weight:700;font-size:14px}
+  .mb-call{background:var(--teal);color:#fff}
+  .mb-q{background:var(--aqua-dk);color:#fff}
+  @media(min-width:880px){.mobile-bar{display:none}}
+</style>
+</head>
+<body>
+
+<div class="preview-bar">
+  <span><b>PREVIEW</b> &nbsp;Sample photos &amp; copy — everything can be swapped for yours.</span>
+  <span>Palm City &amp; Martin County, FL · 5.0★</span>
+</div>
+
+<header>
+  <div class="nav">
+    <a href="#top" class="logo">
+      <span class="drop">💧</span>
+      <span>
+        <span class="w">Florida Native Pool Care</span>
+        <span class="s">Palm City, Florida</span>
+      </span>
+    </a>
+    <nav class="nav-links">
+      <a href="#plans">Plans</a>
+      <a href="#care">What We Do</a>
+      <a href="#rescue">Green Pool Rescue</a>
+      <a href="#reviews">Reviews</a>
+    </nav>
+    <a href="tel:+15613656905" class="nav-call">(561) 365-6905</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="chip-top"><span class="dot"></span> Taking new weekly pools in Palm City</div>
+        <h1>Clear water,<br><span class="hi">every single week.</span></h1>
+        <p class="lede">Weekly pool service across Palm City, Stuart and Martin County. Chemicals balanced, filters cleaned, equipment checked — and a straight answer every time you ask how the pool is doing.</p>
+        <div class="rate"><span class="stars">★★★★★</span> <b>5.0</b> · 29 reviews · locally owned &amp; operated</div>
+        <div class="btns">
+          <a href="tel:+15613656905" class="btn btn-aqua">📞 (561) 365-6905</a>
+          <a href="#plans" class="btn btn-line">See weekly plans</a>
+        </div>
+        <div class="micro">
+          <span>Weekly &amp; bi-weekly</span>
+          <span>Equipment repairs</span>
+          <span>Mon–Fri 8–6</span>
+        </div>
+      </div>
+      <div>
+        <div class="hero-photo">
+          <img src="pool-hero.jpg" alt="Sparkling clean screened-in swimming pool in Palm City, Florida" />
+          <div class="badge-float"><b>5.0 ★</b>29 verified reviews</div>
+        </div>
+        <p class="sample">Sample photo — your pools go here.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="factbar">
+    <div class="container fact-grid">
+      <div><div class="fn">5.0<span>★</span></div><div class="fl">Google rating</div></div>
+      <div><div class="fn">29</div><div class="fl">Neighbor reviews</div></div>
+      <div><div class="fn">7<span> days</span></div><div class="fl">Typical rescue time</div></div>
+      <div><div class="fn">100<span>%</span></div><div class="fl">Locally operated</div></div>
+    </div>
+  </div>
+
+  <section id="plans" class="reveal">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">Service plans</div>
+        <h2>Pick how often we come</h2>
+        <p>Most Palm City pools do best on a weekly visit — Florida rain and heat undo a bi-weekly schedule fast. Sample pricing for a standard residential pool; we confirm yours after seeing the pool.</p>
+      </div>
+      <div class="plans">
+        <div class="plan best">
+          <span class="tagbest">Most popular</span>
+          <div class="nm">Weekly Care</div>
+          <div class="freq">Every week, same day</div>
+          <div class="pr">$150<small> / month</small></div>
+          <ul>
+            <li>Full skim, brush &amp; vacuum</li>
+            <li>Chemicals balanced &amp; included</li>
+            <li>Baskets &amp; filter cleaned</li>
+            <li>Pump &amp; equipment check</li>
+            <li>Photo + water reading after each visit</li>
+          </ul>
+          <a href="#quote" class="btn btn-aqua">Start weekly service</a>
+        </div>
+        <div class="plan">
+          <div class="nm">Bi-Weekly</div>
+          <div class="freq">Every other week</div>
+          <div class="pr">$95<small> / month</small></div>
+          <ul>
+            <li>Full clean on each visit</li>
+            <li>Chemical balance included</li>
+            <li>Filter &amp; basket service</li>
+            <li>Equipment inspection</li>
+            <li>Best for covered or lightly used pools</li>
+          </ul>
+          <a href="#quote" class="btn btn-line">Ask about bi-weekly</a>
+        </div>
+        <div class="plan">
+          <div class="nm">One-Time Rescue</div>
+          <div class="freq">Single visit</div>
+          <div class="pr">$185<small> from</small></div>
+          <ul>
+            <li>Green-to-clean recovery</li>
+            <li>Heavy debris removal</li>
+            <li>Shock, algaecide &amp; filter clean</li>
+            <li>Water chemistry reset</li>
+            <li>Honest advice on next steps</li>
+          </ul>
+          <a href="#rescue" class="btn btn-line">Rescue my pool</a>
+        </div>
+      </div>
+      <p class="plans-note">Sample pricing for layout. Your real rates depend on pool size, screen enclosure and equipment — set them however you like.</p>
+    </div>
+  </section>
+
+  <section id="care" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)" class="reveal">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">What a visit includes</div>
+        <h2>More than a net and a scoop of chlorine</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card"><div class="ico">🧪</div><h3>Water tested and adjusted</h3><p>Free chlorine, pH, alkalinity, stabilizer and salt — balanced on site, chemicals included in the plan.</p></div>
+        <div class="card"><div class="ico">🌀</div><h3>Filter &amp; pump checked</h3><p>Pressure gauge read, cartridges and DE grids cleaned, baskets emptied, and we listen to the pump for bearing noise.</p></div>
+        <div class="card"><div class="ico">🧹</div><h3>Walls brushed, floor vacuumed</h3><p>Waterline tile, steps and corners — the places algae actually starts and the places quick services skip.</p></div>
+        <div class="card"><div class="ico">📱</div><h3>You hear from us each visit</h3><p>A short note with what we found and what the water tested at. No mystery invoices, no "we were there Tuesday, probably."</p></div>
+        <div class="card"><div class="ico">🔧</div><h3>Repairs &amp; equipment upgrades</h3><p>Pump and motor replacement, salt cells, timers, valves and heaters — with the old system explained before it's swapped.</p></div>
+        <div class="card"><div class="ico">🌴</div><h3>Seasonal &amp; storm cleanup</h3><p>Post-storm debris, screen-enclosure mess, and pre-season openings so the pool is ready before the family arrives.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rescue" class="reveal">
+    <div class="container">
+      <div class="rescue">
+        <div>
+          <div class="eyebrow" style="color:#7FE3E8">Green pool rescue</div>
+          <h2>Left it too long? We've seen worse.</h2>
+          <p>An abandoned pool can be brought back. It takes a proper shock, filtration that actually runs, and a few return visits — not a bottle of algaecide and hope.</p>
+          <a href="#quote" class="btn btn-aqua" style="margin-top:20px">Get a rescue quote</a>
+        </div>
+        <div class="steps">
+          <div class="rstep"><span class="num">1</span><div><b>Look at the pool, honestly</b><span>We check the water, filter and equipment before quoting — no surprise add-ons later.</span></div></div>
+          <div class="rstep"><span class="num">2</span><div><b>Shock, filter, repeat</b><span>Dead algae gets filtered out over days, not hours. We come back until it's clear.</span></div></div>
+          <div class="rstep"><span class="num">3</span><div><b>Keep it that way</b><span>Most rescues turn into a weekly plan, because that's cheaper than another rescue.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="container owner">
+      <div class="owner-card">
+        <div class="init">T</div>
+        <h3>Tonya</h3>
+        <div class="role">Owner · Florida Native Pool Care</div>
+        <p>“I'd rather spend twenty extra minutes on a pool than have a customer wonder whether anybody showed up. You'll always know what we did and what it tested at.”</p>
+        <p style="margin-top:12px;font-size:12.5px;color:#88A5A6">Sample quote for the preview — replace it with your own words.</p>
+      </div>
+      <div>
+        <div class="sec-head" style="margin-bottom:18px">
+          <div class="eyebrow">Why neighbors switch</div>
+          <h2>Reliable beats cheap</h2>
+          <p>The reviews are full of the same story: a pool that had been given up on, and a service that showed up every week after. That's the product.</p>
+        </div>
+        <div class="micro" style="gap:10px 22px;font-size:13.5px">
+          <span>Weekly photo &amp; water report</span>
+          <span>Chemicals included</span>
+          <span>Equipment repairs in-house</span>
+          <span>Palm City · Stuart · Martin County</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" class="reveal" style="padding-top:20px">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">Neighbors</div>
+        <h2>What Martin County says</h2>
+      </div>
+      <div class="revs">
+        <div class="rev">
+          <div class="stars">★★★★★</div>
+          <p>“My dad's pool had been abandoned by his previous service. Tonya and her team whipped it into shape and have kept it beautiful ever since. Unfailingly responsive.”</p>
+          <div class="who">Tania T.<span>Palm City, FL</span></div>
+        </div>
+        <div class="rev">
+          <div class="stars">★★★★★</div>
+          <p>“Switching to this service was the best thing I've done. In all the years of pool maintenance our pool has never looked better.”</p>
+          <div class="who">Tricia R.<span>Palm City, FL</span></div>
+        </div>
+        <div class="rev">
+          <div class="stars">★★★★★</div>
+          <p>“Great service, very reliable. The pool always looks amazing and they take their time with it.”</p>
+          <div class="who">John D.<span>Stuart, FL</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quote" class="reveal" style="padding-top:8px">
+    <div class="container">
+      <div class="quote-wrap">
+        <div>
+          <div class="eyebrow">Free quote</div>
+          <h2 style="font-size:clamp(26px,4vw,36px);margin-bottom:10px">Get your pool on the schedule</h2>
+          <p style="color:var(--ink-2);font-size:14.5px">Tell us about the pool and we'll come look at it before quoting. No contract games, no chemicals billed extra later.</p>
+          <p style="margin-top:18px;font-size:14px;color:var(--ink-2)">
+            <b style="color:var(--teal)">Call</b> · <a href="tel:+15613656905" style="color:var(--aqua-dk);font-weight:700">(561) 365-6905</a><br>
+            <b style="color:var(--teal)">Email</b> · floridanativepoolcare@gmail.com
+          </p>
+        </div>
+        <div>
+          <form id="quoteForm">
+            <div class="two">
+              <div class="field"><label>Name</label><input type="text" placeholder="Karen Doyle" required></div>
+              <div class="field"><label>Phone</label><input type="tel" placeholder="(772) 555-0139" required></div>
+            </div>
+            <div class="two">
+              <div class="field"><label>Pool type</label>
+                <select><option>Salt water</option><option>Chlorine</option><option>Not sure</option></select>
+              </div>
+              <div class="field"><label>Service wanted</label>
+                <select><option>Weekly care</option><option>Bi-weekly</option><option>One-time rescue</option><option>Repair / equipment</option></select>
+              </div>
+            </div>
+            <div class="field"><label>Address or neighborhood</label><input type="text" placeholder="Palm City — SW Mapp Rd area"></div>
+            <div class="field"><label>What's going on with the pool?</label><textarea rows="3" placeholder="Green since the storm, pump runs but pressure is high."></textarea></div>
+            <button class="btn btn-aqua" style="width:100%">Request my quote</button>
+            <div class="ok" id="quoteOk"><b>Request sent.</b> On the live site it emails the business and texts Tonya — with pool type and service already filled in.</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container fgrid">
+    <div>
+      <h4>Florida Native Pool Care, LLC</h4>
+      <p>1155 SW All American Blvd<br>Palm City, FL 34990</p>
+      <p style="margin-top:10px"><a href="tel:+15613656905">(561) 365-6905</a></p>
+    </div>
+    <div>
+      <h4>Hours</h4>
+      <p>Monday–Friday · 8:00 AM – 6:00 PM<br>Closed weekends<br>Storm response as needed</p>
+    </div>
+    <div>
+      <h4>Service area</h4>
+      <p>Palm City · Stuart · Port Salerno · Hobe Sound · Jensen Beach · Martin County</p>
+    </div>
+  </div>
+  <div class="container">
+    <p class="fine">Free design preview prepared by LocalLift Studio for Florida Native Pool Care, LLC. Photos and pricing are samples, contact details come from public listings, and review quotes are shortened from public reviews. Nothing here is live and no obligation is implied.</p>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a href="tel:+15613656905" class="mb-call">📞 Call</a>
+  <a href="#quote" class="mb-q">Free Quote</a>
+</div>
+
+<script>
+  document.getElementById('quoteForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('quoteOk').style.display='block';});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.08});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

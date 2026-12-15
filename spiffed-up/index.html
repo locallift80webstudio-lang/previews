@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>SpiffedUp Carwash &amp; Mobile Detailing · Augusta, GA</title>
+<meta name="description" content="Mobile car wash and detailing that comes to you in Augusta, Georgia. Hand wash, full interior detail, and paint care — 5.0 stars from Augusta drivers." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#08090B; --coal:#111318; --steel:#1B1F26; --line:#2A3038;
+    --white:#F6F7F8; --muted:#9AA4AF; --red:#FF3B24; --red-dk:#C21F0C;
+    --chrome:#D8DEE5; --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{background:var(--black);color:var(--white);font-family:'Inter',sans-serif;line-height:1.6;overflow-x:hidden;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .container{max-width:1180px;margin:0 auto;padding:0 20px}
+  .display{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.02em;line-height:.92;text-transform:uppercase}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+  .reveal.visible{opacity:1;transform:none}
+
+  .preview-bar{background:#000;border-bottom:1px solid var(--line);color:#8C97A2;font-size:11.5px;letter-spacing:.03em;padding:9px 18px;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}
+  .preview-bar b{color:var(--red)}
+
+  header{position:sticky;top:0;z-index:60;background:rgba(8,9,11,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo .sq{width:40px;height:40px;border-radius:10px;background:linear-gradient(140deg,var(--red),var(--red-dk));display:grid;place-items:center;font-family:'Bebas Neue',sans-serif;font-size:24px;color:#fff;letter-spacing:0}
+  .logo .word{font-family:'Bebas Neue',sans-serif;font-size:25px;letter-spacing:.06em;line-height:1}
+  .logo .tag{display:block;font-family:'Inter',sans-serif;font-size:9.5px;font-weight:800;letter-spacing:.22em;color:var(--red);text-transform:uppercase;margin-top:3px}
+  .nav-links{display:none;gap:26px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#B9C3CD}
+  .nav-links a:hover{color:#fff}
+  .nav-call{background:#fff;color:#08090B;font-weight:900;font-size:13px;padding:11px 17px;border-radius:9px;white-space:nowrap}
+  .nav-call:hover{background:var(--red);color:#fff}
+  @media(min-width:900px){.nav-links{display:flex}body{padding-bottom:0}}
+
+  .hero{position:relative;overflow:hidden;padding:44px 0 56px}
+  .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(900px 480px at 78% 8%,rgba(255,59,36,.22),transparent 62%);pointer-events:none}
+  .hero-grid{position:relative;display:grid;gap:32px}
+  @media(min-width:960px){.hero-grid{grid-template-columns:1.02fr .98fr;gap:48px;align-items:center;padding:26px 0}}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+  .kicker:before{content:"";width:26px;height:2px;background:var(--red)}
+  .hero h1{font-size:clamp(54px,10.5vw,104px);margin:14px 0 16px}
+  .hero h1 .out{display:block;color:transparent;-webkit-text-stroke:1.5px #6B7784}
+  .hero .lede{color:#B7C1CB;font-size:16px;max-width:470px}
+  .hero .rating{display:flex;align-items:center;gap:12px;margin:20px 0 24px;font-size:13px;color:#C9D2DA}
+  .hero .rating .stars{color:#FFC53D;letter-spacing:2px;font-size:15px}
+  .hero .rating b{color:#fff}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:800;font-size:14.5px;padding:15px 26px;border-radius:10px;border:none;cursor:pointer;letter-spacing:.02em;transition:.16s}
+  .btn-red{background:linear-gradient(135deg,var(--red),var(--red-dk));color:#fff;box-shadow:0 16px 30px -16px rgba(255,59,36,.9)}
+  .btn-red:hover{transform:translateY(-2px)}
+  .btn-line{background:transparent;border:1.5px solid #3A424C;color:#fff}
+  .btn-line:hover{border-color:#fff}
+  .micro{font-size:12px;color:#7F8A95;display:flex;flex-wrap:wrap;gap:8px 18px}
+  .micro span:before{content:"—";color:var(--red);margin-right:6px}
+
+  .hero-media{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 80px -30px rgba(0,0,0,.9)}
+  .hero-media img{width:100%;aspect-ratio:3/2;object-fit:cover}
+  .media-tag{position:absolute;top:14px;left:14px;background:var(--red);color:#fff;font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;border-radius:6px}
+  .media-foot{position:absolute;left:0;right:0;bottom:0;padding:22px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));display:flex;justify-content:space-between;align-items:flex-end;font-size:12px;color:#D6DEE6}
+  .sample-note{font-size:11px;color:#6C7783;margin-top:9px;text-align:right}
+
+  .marquee{background:var(--red);color:#fff;overflow:hidden;border-top:1px solid #000;border-bottom:1px solid #000}
+  .marquee-inner{display:flex;gap:38px;white-space:nowrap;padding:11px 0;font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:.14em;animation:slide 26s linear infinite}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  section{padding:66px 0}
+  .sec-head{max-width:640px;margin-bottom:30px}
+  .sec-head .kicker{margin-bottom:10px}
+  .sec-head h2{font-size:clamp(40px,6.4vw,60px);margin-bottom:12px}
+  .sec-head p{color:#9AA4AF;font-size:15.5px}
+
+  .slider-wrap{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 80px -40px #000;touch-action:pan-y;user-select:none}
+  .slider-wrap img{width:100%;aspect-ratio:3/2;object-fit:cover;pointer-events:none}
+  .slider-after{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+  .slider-after img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .slider-handle{position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);cursor:ew-resize}
+  .slider-handle:after{content:"⇔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:#08090B;display:grid;place-items:center;font-size:17px;box-shadow:0 8px 22px rgba(0,0,0,.5)}
+  .slabel{position:absolute;bottom:14px;font-size:10.5px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;padding:6px 12px;border-radius:5px;background:rgba(0,0,0,.72);color:#fff}
+  .slabel.before{left:14px}
+  .slabel.after{right:14px;background:var(--red)}
+  .slider-hint{font-size:12px;color:#7F8A95;margin-top:11px;text-align:center}
+
+  .pkgs{display:grid;gap:16px;grid-template-columns:1fr}
+  @media(min-width:880px){.pkgs{grid-template-columns:repeat(3,1fr)}}
+  .pkg{background:var(--coal);border:1px solid var(--line);border-radius:16px;padding:26px;position:relative;transition:.18s}
+  .pkg:hover{transform:translateY(-4px);border-color:#3E4854}
+  .pkg.hot{border-color:var(--red);background:linear-gradient(180deg,#1A0E0C,#111318)}
+  .pkg .flag{position:absolute;top:-11px;right:18px;background:var(--red);color:#fff;font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;padding:5px 11px;border-radius:5px}
+  .pkg .name{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.06em}
+  .pkg .price{font-family:'Bebas Neue',sans-serif;font-size:46px;color:#fff;margin:4px 0 2px}
+  .pkg .price small{font-family:'Inter',sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;color:#8C97A2;text-transform:uppercase}
+  .pkg .desc{font-size:13.5px;color:#9AA4AF;margin-bottom:14px}
+  .pkg ul{list-style:none;font-size:13.5px;color:#CDD5DD;display:grid;gap:8px;margin-bottom:20px}
+  .pkg li:before{content:"✓";color:var(--red);font-weight:900;margin-right:8px}
+  .pkg .btn{width:100%;font-size:13.5px;padding:13px}
+  .pkg .fine{font-size:11px;color:#6C7783;margin-top:10px;line-height:1.5}
+
+  .grid-2{display:grid;gap:16px;grid-template-columns:1fr}
+  @media(min-width:720px){.grid-2{grid-template-columns:1fr 1fr}}
+  .svc{background:var(--coal);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;gap:16px}
+  .svc .n{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--red);line-height:1;min-width:34px}
+  .svc h3{font-size:16px;font-weight:800;margin-bottom:5px}
+  .svc p{font-size:13.5px;color:#8D97A2}
+
+  .book{background:linear-gradient(160deg,#14171C,#0B0C0F);border:1px solid #2C333B;border-radius:18px;padding:28px}
+  .book-grid{display:grid;gap:30px}
+  @media(min-width:920px){.book-grid{grid-template-columns:.9fr 1.1fr;gap:44px;align-items:start}}
+  .book h2{font-size:clamp(34px,5vw,48px);margin-bottom:10px}
+  .book p.s{color:#98A2AD;font-size:14.5px;margin-bottom:18px}
+  .field{margin-bottom:11px}
+  .field label{display:block;font-size:10.5px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#7E8995;margin-bottom:6px}
+  .field input,.field select,.field textarea{width:100%;background:#0C0E12;border:1px solid #333B45;color:#fff;padding:12px 13px;border-radius:9px;font-family:inherit;font-size:14px}
+  .field input::placeholder,.field textarea::placeholder{color:#5C6672}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(255,59,36,.16)}
+  .two{display:grid;gap:11px}
+  @media(min-width:520px){.two{grid-template-columns:1fr 1fr}}
+  .ok{display:none;background:rgba(255,59,36,.12);border:1px solid rgba(255,59,36,.45);color:#FFBDB3;padding:13px;border-radius:10px;font-size:13px;margin-top:12px}
+  .ok b{color:#fff;display:block;margin-bottom:2px}
+  .contact-list{list-style:none;display:grid;gap:14px;font-size:14px;color:#B3BDC7;margin-top:8px}
+  .contact-list b{color:#fff;display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
+
+  .revs{display:grid;gap:16px;grid-template-columns:1fr}
+  @media(min-width:880px){.revs{grid-template-columns:repeat(3,1fr)}}
+  .rev{background:var(--coal);border:1px solid var(--line);border-radius:14px;padding:23px}
+  .rev .stars{color:#FFC53D;letter-spacing:2px;font-size:13px;margin-bottom:9px}
+  .rev p{font-size:14px;color:#CBD3DB}
+  .rev .who{margin-top:14px;font-size:12px;font-weight:800;color:#fff}
+  .rev .who span{display:block;color:#7E8995;font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+
+  .band{background:linear-gradient(135deg,var(--red-dk),#7C1305);border-radius:20px;padding:44px 26px;text-align:center}
+  .band h2{font-size:clamp(38px,6.5vw,58px);margin-bottom:10px}
+  .band p{color:#FFD9D3;max-width:520px;margin:0 auto 22px;font-size:15px}
+  .band .btn{background:#fff;color:#08090B}
+  .band .note{font-size:11.5px;color:#F3BDB4;margin-top:20px}
+
+  footer{border-top:1px solid var(--line);padding:34px 0 46px;font-size:13.5px;color:#8A949E;margin-top:60px}
+  .fgrid{display:grid;gap:20px}
+  @media(min-width:760px){.fgrid{grid-template-columns:1.3fr 1fr 1fr}}
+  footer h4{color:#fff;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+  footer .fine{font-size:11px;color:#5D6670;border-top:1px solid #22272E;margin-top:22px;padding-top:15px;line-height:1.6}
+
+  .mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(8,9,11,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .mobile-bar a{text-align:center;padding:14px;border-radius:9px;font-weight:900;font-size:13.5px;letter-spacing:.04em;text-transform:uppercase}
+  .mb-call{background:#fff;color:#08090B}
+  .mb-book{background:var(--red);color:#fff}
+  @media(min-width:900px){.mobile-bar{display:none}}
+</style>
+</head>
+<body>
+
+<div class="preview-bar">
+  <span><b>PREVIEW</b> &nbsp;Sample photos, prices &amp; copy — everything is yours to change.</span>
+  <span>Augusta, GA · 5.0★ · We come to you</span>
+</div>
+
+<header>
+  <div class="nav">
+    <a href="#top" class="logo">
+      <span class="sq">S</span>
+      <span>
+        <span class="word">SpiffedUp</span>
+        <span class="tag">Carwash &amp; Detailing</span>
+      </span>
+    </a>
+    <nav class="nav-links">
+      <a href="#work">The Work</a>
+      <a href="#packages">Packages</a>
+      <a href="#book">Book</a>
+      <a href="#reviews">Reviews</a>
+    </nav>
+    <a href="tel:+17623200605" class="nav-call">(762) 320-0605</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="kicker">Mobile detailing · Augusta, GA</span>
+        <h1>Showroom<br>clean.<span class="out">At your place.</span></h1>
+        <p class="lede">A 100% hand wash and full interior detail that comes to your driveway. No line, no tunnel brushes, no swirl marks — just your car looking like the day you bought it.</p>
+        <div class="rating">
+          <span class="stars">★★★★★</span>
+          <span><b>5.0</b> from Augusta drivers · 30+ reviews</span>
+        </div>
+        <div class="btns">
+          <a href="tel:+17623200605" class="btn btn-red">📞 Book by phone</a>
+          <a href="#packages" class="btn btn-line">See packages</a>
+        </div>
+        <div class="micro">
+          <span>7 days a week</span>
+          <span>Evenings &amp; weekends</span>
+          <span>Fully mobile</span>
+        </div>
+      </div>
+      <div>
+        <div class="hero-media">
+          <img src="spiffed-up-hero.jpg" alt="Detailer hand-polishing a black SUV in a driveway" />
+          <span class="media-tag">We come to you</span>
+          <div class="media-foot"><span>Hand wash · clay bar · interior deep clean</span><span>Augusta &amp; the CSRA</span></div>
+        </div>
+        <p class="sample-note">Sample photo — your own work shots go here.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-inner">
+      <span>HAND WASH</span><span>·</span><span>INTERIOR DETAIL</span><span>·</span><span>CLAY BAR</span><span>·</span><span>HEADLIGHT RESTORATION</span><span>·</span><span>PET HAIR REMOVAL</span><span>·</span><span>WE COME TO YOU</span><span>·</span>
+      <span>HAND WASH</span><span>·</span><span>INTERIOR DETAIL</span><span>·</span><span>CLAY BAR</span><span>·</span><span>HEADLIGHT RESTORATION</span><span>·</span><span>PET HAIR REMOVAL</span><span>·</span><span>WE COME TO YOU</span><span>·</span>
+    </div>
+  </div>
+
+  <section id="work" class="reveal">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">The difference</span>
+        <h2>Drag the line.</h2>
+        <p>Back seat, carpet and console before and after a full interior detail. This is a sample pair — send us your own before/after shots and they drop straight in.</p>
+      </div>
+      <div class="slider-wrap" id="slider">
+        <img src="spiff-before.jpg" alt="Family SUV interior before detailing" />
+        <div class="slider-after" id="afterLayer"><img src="spiff-after.jpg" alt="Family SUV interior after detailing" /></div>
+        <span class="slabel before">Before</span>
+        <span class="slabel after">After</span>
+        <div class="slider-handle" id="handle" style="left:50%"></div>
+      </div>
+      <p class="slider-hint">← drag the handle →</p>
+    </div>
+  </section>
+
+  <section id="packages" style="background:#0B0C0F;border-top:1px solid var(--line);border-bottom:1px solid var(--line)" class="reveal">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">Packages</span>
+        <h2>Pick a level of spiffed.</h2>
+        <p>Sample pricing for a mid-size SUV. Trucks, three-rows and heavy pet hair quoted on the spot — no surprises when you hand over the keys.</p>
+      </div>
+      <div class="pkgs">
+        <div class="pkg">
+          <div class="name">Express Shine</div>
+          <div class="price">$45 <small>from</small></div>
+          <div class="desc">The weekly reset. About 45 minutes.</div>
+          <ul>
+            <li>Hand wash &amp; spot-free rinse</li>
+            <li>Wheels, tires &amp; rims shined</li>
+            <li>Windows in and out</li>
+            <li>Vacuum &amp; wipe-down</li>
+          </ul>
+          <a href="#book" class="btn btn-line" data-pkg="Express Shine">Choose Express</a>
+        </div>
+        <div class="pkg hot">
+          <span class="flag">Most booked</span>
+          <div class="name">Interior Reset</div>
+          <div class="price">$95 <small>from</small></div>
+          <div class="desc">Kid crumbs, dog hair, coffee stains — gone.</div>
+          <ul>
+            <li>Deep vacuum incl. seat rails</li>
+            <li>Shampoo carpets &amp; mats</li>
+            <li>Seats &amp; console detailed</li>
+            <li>Pet hair removal</li>
+            <li>Streak-free glass</li>
+          </ul>
+          <a href="#book" class="btn btn-red" data-pkg="Interior Reset">Choose Interior</a>
+        </div>
+        <div class="pkg">
+          <div class="name">Full Spiff</div>
+          <div class="price">$155 <small>from</small></div>
+          <div class="desc">Inside and out, showroom ready.</div>
+          <ul>
+            <li>Everything in Express + Interior</li>
+            <li>Clay bar &amp; hand wax</li>
+            <li>Door jambs &amp; trunk</li>
+            <li>Trim &amp; tire dressing</li>
+            <li>Headlight clean-up</li>
+          </ul>
+          <a href="#book" class="btn btn-line" data-pkg="Full Spiff">Choose Full Spiff</a>
+        </div>
+      </div>
+      <p style="font-size:12px;color:#6C7783;margin-top:16px">Sample menu — the real prices are yours to set, and we'll build any package structure you use today.</p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">What's included</span>
+        <h2>Done by hand, not by a machine</h2>
+      </div>
+      <div class="grid-2">
+        <div class="svc"><span class="n">01</span><div><h3>100% hand wash</h3><p>Two-bucket method and clean mitts per panel. No tunnel brushes, so no swirl marks on your clear coat.</p></div></div>
+        <div class="svc"><span class="n">02</span><div><h3>Interior deep clean</h3><p>Seats, carpets, door panels, console and vents. We pull the mats and get between the seat and the console.</p></div></div>
+        <div class="svc"><span class="n">03</span><div><h3>Paint decontamination</h3><p>Clay bar and a hand-applied wax or sealant so water beads and the finish stays slick for weeks.</p></div></div>
+        <div class="svc"><span class="n">04</span><div><h3>Wheels &amp; tires</h3><p>Iron remover on the rims, barrel cleaning, and a dressing that doesn't sling down the side of the truck.</p></div></div>
+        <div class="svc"><span class="n">05</span><div><h3>Pet hair &amp; odor</h3><p>Rubber brushes, not just a vacuum wand. Odor treatment for cars that haul dogs, kids and gym bags.</p></div></div>
+        <div class="svc"><span class="n">06</span><div><h3>Headlight restoration</h3><p>Yellow, hazy lenses wet-sanded and polished back to clear — a cheap way to make an older car look newer.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" style="background:#0A0B0E;border-top:1px solid var(--line)" class="reveal">
+    <div class="container book-grid">
+      <div>
+        <span class="kicker">Booking</span>
+        <h2 class="display">Let's get you spiffed.</h2>
+        <p class="s">Tell us the vehicle and where it's parked. We'll text back a time — evenings and weekends included, because that's when your car is actually home.</p>
+        <ul class="contact-list">
+          <li><b>Call or text</b><a href="tel:+17623200605">(762) 320-0605</a></li>
+          <li><b>Email</b><a href="mailto:christopher.davis.sr@gmail.com">christopher.davis.sr@gmail.com</a></li>
+          <li><b>Instagram</b>@spiffedupcarwash</li>
+          <li><b>Serving</b>Augusta · Martinez · Evans · Grovetown · Hephzibah · North Augusta</li>
+        </ul>
+      </div>
+      <div class="book">
+        <form id="bookForm">
+          <div class="two">
+            <div class="field"><label>Name</label><input type="text" placeholder="Denise Carter" required></div>
+            <div class="field"><label>Mobile</label><input type="tel" placeholder="(706) 555-0121" required></div>
+          </div>
+          <div class="two">
+            <div class="field"><label>Vehicle</label><input type="text" placeholder="2021 Honda Pilot"></div>
+            <div class="field"><label>Package</label>
+              <select id="pkgSelect">
+                <option>Express Shine</option><option selected>Interior Reset</option><option>Full Spiff</option><option>Not sure — advise me</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><label>Where will it be parked?</label><input type="text" placeholder="Driveway, 2210 Wrightsboro Rd, Augusta"></div>
+          <div class="field"><label>Best day &amp; time</label>
+            <select><option>This weekend (Sat)</option><option>This weekend (Sun)</option><option>Weeknight after 5:30</option><option>Weekday — I'm flexible</option></select>
+          </div>
+          <div class="field"><label>Anything we should know?</label><textarea rows="3" placeholder="Two dogs, lots of hair in the back. Third row hasn't been touched in a year."></textarea></div>
+          <button class="btn btn-red" style="width:100%">Request my spot</button>
+          <div class="ok" id="bookOk"><b>Request sent.</b> On the live site it goes straight to Christopher's phone and inbox — with the package and address already filled in.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" class="reveal">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">From the driveway</span>
+        <h2>What Augusta says</h2>
+      </div>
+      <div class="revs">
+        <div class="rev">
+          <div class="stars">★★★★★</div>
+          <p>“Very professional and meticulous. Had my car looking like it came off the showroom floor. 10 out of 10.”</p>
+          <div class="who">William R.<span>Augusta, GA</span></div>
+        </div>
+        <div class="rev">
+          <div class="stars">★★★★★</div>
+          <p>“Did an outstanding job inside and out on both of our vehicles. Great work — and he came to the house.”</p>
+          <div class="who">Travis M.<span>Martinez, GA</span></div>
+        </div>
+        <div class="rev">
+          <div class="stars">★★★★★</div>
+          <p>“Customer service 10/10. The only person I let detail my car — I'm never disappointed.”</p>
+          <div class="who">Shatavia W.<span>Augusta, GA</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:8px" class="reveal">
+    <div class="container">
+      <div class="band">
+        <h2 class="display">Your turn to be spiffed.</h2>
+        <p>Text a photo of your car and we'll send back the right package and a time. No deposit, no membership.</p>
+        <a href="tel:+17623200605" class="btn">📞 (762) 320-0605</a>
+        <p class="note">Website preview by LocalLift Studio · sample photos &amp; pricing · fully customizable</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container fgrid">
+    <div>
+      <h4>SpiffedUp Carwash &amp; Mobile Detailing</h4>
+      <p>Mobile service — we come to your home or office.<br>Augusta, GA 30904</p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p><a href="tel:+17623200605">(762) 320-0605</a><br><a href="mailto:christopher.davis.sr@gmail.com">christopher.davis.sr@gmail.com</a><br>@spiffedupcarwash</p>
+    </div>
+    <div>
+      <h4>Hours</h4>
+      <p>By appointment · 7 days a week<br>Evening &amp; weekend slots available</p>
+    </div>
+  </div>
+  <div class="container">
+    <p class="fine">Free design preview prepared by LocalLift Studio for SpiffedUp Carwash &amp; Detailing. Photos and pricing are samples, contact details come from the business's public listings, and the review quotes are shortened from public reviews. Nothing here is live and no obligation is implied.</p>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a href="tel:+17623200605" class="mb-call">Call</a>
+  <a href="#book" class="mb-book">Book now</a>
+</div>
+
+<script>
+  // Before/after slider
+  (function(){
+    const wrap=document.getElementById('slider');
+    const layer=document.getElementById('afterLayer');
+    const handle=document.getElementById('handle');
+    let drag=false;
+    const setPos=(clientX)=>{
+      const r=wrap.getBoundingClientRect();
+      let p=((clientX-r.left)/r.width)*100;
+      p=Math.max(2,Math.min(98,p));
+      layer.style.clipPath='inset(0 0 0 '+p+'%)';
+      handle.style.left=p+'%';
+    };
+    wrap.addEventListener('pointerdown',e=>{drag=true;wrap.setPointerCapture(e.pointerId);setPos(e.clientX)});
+    wrap.addEventListener('pointermove',e=>{if(drag)setPos(e.clientX)});
+    wrap.addEventListener('pointerup',()=>drag=false);
+    wrap.addEventListener('pointercancel',()=>drag=false);
+    layer.style.clipPath='inset(0 0 0 50%)';
+  })();
+
+  document.getElementById('bookForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('bookOk').style.display='block';});
+  document.querySelectorAll('[data-pkg]').forEach(a=>a.addEventListener('click',()=>{
+    const sel=document.getElementById('pkgSelect');
+    for(const o of sel.options){ if(o.value===a.dataset.pkg){ o.selected=true; } }
+  }));
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.08});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

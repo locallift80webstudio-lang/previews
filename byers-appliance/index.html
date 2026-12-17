@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Byers Appliance Repair LLC · Washer, Dryer &amp; Appliance Repair in Covington &amp; the Northshore, LA</title>
+<meta name="description" content="Washer, dryer, stove and dishwasher repair in Covington, Abita Springs and the Northshore. Fully mobile, locally owned by Brian Byers, same or next-day service. Nextdoor Neighborhood Favorite 2024." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FAF6EE; --white:#fff; --navy:#12314A; --navy-2:#1C425F; --ink:#1B2833; --ink-2:#5A6771;
+    --orange:#D9772B; --orange-dk:#B45F1B; --teal:#2E6E6A; --line:#E7DFD1; --radius:16px;
+    --shadow:0 28px 54px -28px rgba(18,49,74,.4);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;overflow-x:hidden;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  h1,h2,h3,.serif{font-family:'Fraunces',serif;font-weight:700;line-height:1.08;letter-spacing:-.02em}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .container{max-width:1150px;margin:0 auto;padding:0 20px}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+  .reveal.visible{opacity:1;transform:none}
+
+  .preview-bar{background:var(--navy);color:#A8BAC8;font-size:12px;padding:9px 18px;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between}
+  .preview-bar b{color:#F6B37B;letter-spacing:.05em}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(250,246,238,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{max-width:1150px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .logo{display:flex;align-items:center;gap:11px}
+  .mk{width:42px;height:42px;background:var(--navy);display:grid;place-items:center;color:#fff;font-family:'Fraunces',serif;font-weight:800;font-size:18px;border-radius:50%;position:relative}
+  .mk:after{content:"";position:absolute;inset:5px;border:1.5px solid var(--orange);border-radius:50%}
+  .logo .w{font-family:'Fraunces',serif;font-weight:800;font-size:18px;letter-spacing:-.01em;line-height:1}
+  .logo .s{display:block;font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-top:4px}
+  .nav-links{display:none;gap:24px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+  .nav-links a:hover{color:var(--orange)}
+  .nav-call{background:var(--orange);color:#fff;padding:11px 17px;border-radius:999px;font-weight:800;font-size:13.5px;white-space:nowrap}
+  .nav-call:hover{background:var(--orange-dk)}
+  @media(min-width:900px){.nav-links{display:flex}body{padding-bottom:0}}
+  @media(max-width:520px){.nav{padding:10px 14px;gap:8px}.logo .w{font-size:14.5px}.logo .s{font-size:7.8px;letter-spacing:.1em}.nav-call{font-size:11.5px;padding:9px 11px}.mk{width:36px;height:36px;font-size:15px}}
+
+  .hero{background:var(--cream);position:relative}
+  .hero-grid{display:grid;gap:6px}
+  @media(min-width:960px){.hero-grid{grid-template-columns:1.04fr .96fr;align-items:center;gap:40px}}
+  .hero-copy{padding:38px 0 30px}
+  @media(min-width:960px){.hero-copy{padding:70px 0 70px}}
+  .kicker{display:inline-flex;align-items:center;gap:9px;font-size:10.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--orange-dk)}
+  .kicker:before{content:"";width:24px;height:2px;background:var(--orange)}
+  .hero h1{font-size:clamp(36px,5.6vw,62px);margin:16px 0 16px;font-weight:800;color:var(--navy)}
+  .hero h1 span{color:var(--orange);font-style:italic;font-weight:600}
+  .hero .lede{color:var(--ink-2);font-size:16.5px;max-width:500px}
+  .hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+  .hb{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--navy)}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 16px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 25px;border-radius:999px;font-weight:800;font-size:14.5px;border:none;cursor:pointer;transition:.16s}
+  .btn-orange{background:var(--orange);color:#fff;box-shadow:0 18px 30px -18px rgba(217,119,43,.95)}
+  .btn-orange:hover{transform:translateY(-2px)}
+  .btn-outline{border:1.5px solid var(--navy);color:var(--navy);background:transparent}
+  .btn-outline:hover{background:var(--navy);color:#fff}
+  .stars-row{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-2);font-weight:600}
+  .stars-row .stars{color:#E8A317;letter-spacing:2px;font-size:14px}
+  .hero-img{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+  .hero-img img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/10}
+  .img-tag{position:absolute;left:0;bottom:0;background:var(--navy);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:9px 15px}
+
+  .ticker{background:var(--navy);color:#E9EEF3;font-weight:600;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;padding:11px 0;text-align:center;overflow:hidden}
+  .ticker span{color:#F6B37B}
+
+  .stats{background:#fff;border-bottom:1px solid var(--line)}
+  .stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 10px;text-align:center;padding:26px 0}
+  @media(min-width:760px){.stats-grid{grid-template-columns:repeat(4,1fr)}}
+  .sn{font-family:'Fraunces',serif;font-size:32px;font-weight:800;line-height:1;color:var(--navy)}
+  .sn span{color:var(--orange);font-size:19px}
+  .sl{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:#8090A0;margin-top:7px;font-weight:700}
+
+  section{padding:64px 0}
+  .eyebrow{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--orange-dk);margin-bottom:9px}
+  .sec-head{max-width:650px;margin-bottom:32px}
+  .sec-head h2{font-size:clamp(30px,4.4vw,44px);margin-bottom:10px;color:var(--navy)}
+  .sec-head p{color:var(--ink-2)}
+
+  .gal{display:grid;gap:12px;grid-template-columns:1fr}
+  @media(min-width:700px){.gal{grid-template-columns:repeat(3,1fr)}}
+  .shot{border-radius:16px;overflow:hidden;position:relative;border:1px solid var(--line);box-shadow:0 18px 32px -24px rgba(18,49,74,.5)}
+  .shot img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .4s ease}
+  .shot:hover img{transform:scale(1.04)}
+  .shot .cap{position:absolute;left:0;right:0;bottom:0;padding:24px 13px 11px;background:linear-gradient(transparent,rgba(18,49,74,.9));color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .gal-note{font-size:11.5px;color:#8B8F92;margin-top:12px}
+
+  .types{display:grid;gap:14px;grid-template-columns:1fr}
+  @media(min-width:640px){.types{grid-template-columns:1fr 1fr}}
+  @media(min-width:1000px){.types{grid-template-columns:repeat(3,1fr)}}
+  .type{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 24px;border-top:4px solid var(--orange);transition:.18s}
+  .type:nth-child(2n){border-top-color:var(--teal)}
+  .type:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .type h3{font-size:20px;margin-bottom:6px;color:var(--navy)}
+  .type p{font-size:14px;color:var(--ink-2)}
+  .type .meta{margin-top:12px;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--teal)}
+
+  .special{background:linear-gradient(120deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;border-radius:22px;padding:34px 28px;display:grid;gap:18px}
+  @media(min-width:820px){.special{grid-template-columns:1.2fr .8fr;align-items:center}}
+  .special .price{font-family:'Fraunces',serif;font-size:clamp(54px,9vw,84px);font-weight:800;line-height:.9;color:#F6B37B}
+  .special h2{font-size:clamp(26px,3.6vw,36px);margin:4px 0 8px}
+  .special p{color:#C6D3DE;font-size:15px;max-width:560px}
+  .special ul{list-style:none;display:grid;gap:8px;margin-top:14px;font-size:14px;color:#DCE5EC}
+  .special li{position:relative;padding-left:24px}
+  .special li:before{content:"✓";position:absolute;left:0;color:#F6B37B;font-weight:800}
+  .special .btn{background:#fff;color:var(--navy);width:100%;margin-top:6px}
+  .special .tiny{font-size:11px;color:#8FA5B7;text-align:center;margin-top:8px}
+
+  .steps-wrap{background:#fff;border:1px solid var(--line);border-radius:22px;padding:36px 28px;box-shadow:var(--shadow)}
+  .steps{display:grid;gap:22px;margin-top:26px}
+  @media(min-width:820px){.steps{grid-template-columns:repeat(3,1fr);gap:28px}}
+  .step .n{font-family:'Fraunces',serif;font-size:46px;font-weight:800;color:var(--line);line-height:.9}
+  .step h3{font-size:20px;margin:6px 0 6px;color:var(--navy)}
+  .step p{font-size:14.5px;color:var(--ink-2)}
+
+  .owner{display:grid;gap:28px}
+  @media(min-width:900px){.owner{grid-template-columns:1fr 1fr;gap:50px;align-items:center}}
+  .owner-card{background:var(--navy);color:#fff;border-radius:22px;padding:32px;box-shadow:var(--shadow);position:relative}
+  .owner-card:before{content:"\201C";position:absolute;top:6px;right:22px;font-family:'Fraunces',serif;font-size:110px;line-height:1;color:rgba(246,179,123,.25)}
+  .owner-card h3{font-size:23px;margin-bottom:4px}
+  .owner-card .role{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#F6B37B;margin-bottom:14px}
+  .owner-card p{font-size:15px;color:#D6E0E8;position:relative}
+  .owner-card p.sample{margin-top:12px;font-size:11.5px;color:#8FA5B7}
+  .checks{list-style:none;display:grid;gap:13px;margin-top:6px}
+  .checks li{position:relative;padding-left:30px;font-size:14.5px;color:var(--ink-2)}
+  .checks li b{color:var(--ink)}
+  .checks li:before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;background:var(--teal);color:#fff;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800}
+
+  .revs{display:grid;gap:14px;grid-template-columns:1fr}
+  @media(min-width:700px){.revs{grid-template-columns:1fr 1fr}}
+  .rev{background:#fff;border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:14px;padding:23px}
+  .rev .stars{color:#E8A317;letter-spacing:2px;font-size:13px;margin-bottom:10px}
+  .rev p{font-size:14.5px;color:#36424B}
+  .rev .who{margin-top:13px;font-size:12.5px;font-weight:800;color:var(--navy)}
+  .rev .who span{display:block;font-weight:600;color:#8B98A2;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+
+  .quote-wrap{display:grid;gap:30px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--shadow)}
+  @media(min-width:900px){.quote-wrap{grid-template-columns:.85fr 1.15fr;padding:38px;gap:44px}}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#8090A0;margin-bottom:5px}
+  .field input,.field select,.field textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:14px;background:#FCFAF6;color:var(--ink)}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid rgba(217,119,43,.45);background:#fff}
+  .two{display:grid;gap:12px}
+  @media(min-width:520px){.two{grid-template-columns:1fr 1fr}}
+  .ok{display:none;background:#EEF7F1;border:1px solid #B9DCC5;color:#1D5B3A;padding:13px;border-radius:10px;font-size:13px;margin-top:12px}
+  .ok b{display:block;margin-bottom:2px}
+  .area{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .area span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:600;color:#36424B}
+
+  footer{background:var(--navy);color:#9FB2C1;padding:36px 0 46px;font-size:13.5px;margin-top:64px}
+  .fgrid{display:grid;gap:22px}
+  @media(min-width:760px){.fgrid{grid-template-columns:1.2fr 1fr 1fr}}
+  footer h4{color:#fff;font-family:'Fraunces',serif;font-size:17px;margin-bottom:8px}
+  footer a{color:#D6E0E8}
+  footer .fine{font-size:11px;color:#738698;border-top:1px solid #23445C;margin-top:22px;padding-top:15px;line-height:1.6}
+
+  .mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(250,246,238,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .mobile-bar a{text-align:center;padding:13px;border-radius:999px;font-weight:800;font-size:13.5px;letter-spacing:.02em;text-transform:uppercase}
+  .mb-call{background:var(--navy);color:#fff}
+  .mb-q{background:var(--orange);color:#fff}
+  @media(min-width:900px){.mobile-bar{display:none}}
+</style>
+</head>
+<body>
+
+<div class="preview-bar">
+  <span><b>PREVIEW</b> &nbsp;Sample photos &amp; copy — your own job photos replace these in minutes.</span>
+  <span>Covington &amp; Abita Springs, LA · Nextdoor Neighborhood Favorite 2024</span>
+</div>
+
+<header>
+  <div class="nav">
+    <a href="#top" class="logo">
+      <span class="mk">BB</span>
+      <span>
+        <span class="w">BYERS APPLIANCE REPAIR LLC</span>
+        <span class="s">Covington, LA · The Northshore</span>
+      </span>
+    </a>
+    <nav class="nav-links">
+      <a href="#fixes">What We Fix</a>
+      <a href="#special">$90 Dryer Cleanout</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#quote">Book a Repair</a>
+    </nav>
+    <a href="tel:+19855901961" class="nav-call">(985) 590-1961</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding:0">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="kicker">Appliance repair · The Northshore</span>
+        <h1>Washer quit?<br><span>Fixed fast, told straight.</span></h1>
+        <p class="lede">Washers, dryers, stoves and dishwashers — repaired on site across Covington, Abita Springs and the whole Northshore. Fully mobile, locally owned by Brian Byers, and honest about when a repair stops making sense.</p>
+        <div class="hero-badges">
+          <span class="hb">Same / next-day service</span>
+          <span class="hb">Fully mobile</span>
+          <span class="hb">Locally owned</span>
+          <span class="hb">7 days · 7 AM – 6 PM</span>
+        </div>
+        <div class="btns">
+          <a href="tel:+19855901961" class="btn btn-orange">📞 Call or text Brian</a>
+          <a href="#quote" class="btn btn-outline">Book a repair</a>
+        </div>
+        <div class="stars-row"><span class="stars">★★★★★</span> Nextdoor Neighborhood Favorite 2024 · recommended by Covington neighbors</div>
+      </div>
+      <div class="hero-img">
+        <img src="byers-hero.jpg" alt="Appliance technician kneeling beside an open washing machine in a bright laundry room" decoding="async" fetchpriority="high" />
+        <span class="img-tag">Washers · dryers · stoves · dishwashers</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker">Washing machines <span>·</span> Dryers <span>·</span> Stoves &amp; ovens <span>·</span> Dishwashers <span>·</span> Used appliances <span>·</span> Dryer cleanouts <span>·</span> Old-unit haul away</div>
+
+  <div class="stats">
+    <div class="container stats-grid">
+      <div><div class="sn"><span class="cn" data-target="2024">2024</span></div><div class="sl">Nextdoor Neighborhood Favorite</div></div>
+      <div><div class="sn"><span class="cn" data-target="7">7</span><span> days</span></div><div class="sl">Open every day · 7 AM – 6 PM</div></div>
+      <div><div class="sn">$<span class="cn" data-target="90">90</span></div><div class="sl">Dryer cleanout special</div></div>
+      <div><div class="sn"><span class="cn" data-target="100">100</span><span>%</span></div><div class="sl">Mobile — we come to you</div></div>
+    </div>
+  </div>
+
+  <section id="fixes" class="reveal">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">What we fix</div>
+        <h2>Every-day appliances, fixed on the spot</h2>
+        <p>Most brands and models. Brian diagnoses it at your house, tells you the price before the work, and has the common parts on the truck.</p>
+      </div>
+      <div class="types">
+        <div class="type"><h3>Washing machines</h3><p>Top-load, front-load and stackable. Shocks, pumps, bearings, valves and control boards — diagnosed and repaired at your house.</p><div class="meta">Most calls</div></div>
+        <div class="type"><h3>Dryers</h3><p>No heat, long dry times, belts, thermostats, heating elements and clogged vents. Stackable Tuesday is a real thing around here.</p><div class="meta">$90 cleanout special</div></div>
+        <div class="type"><h3>Stoves &amp; ovens</h3><p>Electric and gas ranges, cooktops and ovens that won't heat, won't light or won't hold the right temperature.</p><div class="meta">Electric &amp; gas</div></div>
+        <div class="type"><h3>Dishwashers</h3><p>Not draining, not cleaning, leaking at the door or showing an error code — fixed without tearing the kitchen apart.</p><div class="meta">Leaks &amp; drains</div></div>
+        <div class="type"><h3>Used appliances</h3><p>Tested, clean used washers and dryers at a fair price — and we haul your old unit away when we deliver it.</p><div class="meta">Sales &amp; haul away</div></div>
+        <div class="type"><h3>Dryer cleanouts</h3><p>Lint and blockage pulled out of the vent and dryer. Prevents a fire hazard, dries clothes faster and extends the dryer's life.</p><div class="meta">$90 · call to schedule</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="special" class="reveal" style="padding-top:0">
+    <div class="container">
+      <div class="special">
+        <div>
+          <div class="eyebrow" style="color:#F6B37B">Current special</div>
+          <h2>Dryer cleanout — $90</h2>
+          <p>Lint builds up inside the dryer and the vent. It slows drying, wears the machine out and is a real fire risk. A cleanout clears it out in one visit.</p>
+          <ul>
+            <li>Prevents a potential fire hazard</li>
+            <li>Lets your dryer run more efficiently</li>
+            <li>Extends the life of your dryer</li>
+            <li>Same visit as a repair if you want</li>
+          </ul>
+        </div>
+        <div>
+          <div class="price">$90</div>
+          <a href="tel:+19855901961" class="btn">📞 Call or text to schedule</a>
+          <div class="tiny">Mention the cleanout when you call or text.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal" style="padding-top:0">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">On the job</div>
+        <h2>Real repairs, from driveway to laundry room</h2>
+      </div>
+      <div class="gal">
+        <div class="shot"><img src="byers-hero.jpg" alt="Washing machine repair in a Louisiana laundry room" decoding="async" loading="lazy" /><div class="cap">Washer repair · on site</div></div>
+        <div class="shot"><img src="byers-dryer.jpg" alt="Dryer vent and lint cleanout" decoding="async" loading="lazy" /><div class="cap">Dryer cleanout</div></div>
+        <div class="shot"><img src="byers-used.jpg" alt="Clean used washers and dryers ready for delivery" decoding="async" loading="lazy" /><div class="cap">Tested used washer &amp; dryer</div></div>
+      </div>
+      <p class="gal-note">Sample photos for layout — replace with your own job photos and this becomes a real portfolio.</p>
+    </div>
+  </section>
+
+  <section class="reveal" style="padding-top:0">
+    <div class="container owner">
+      <div class="owner-card">
+        <h3>Brian Byers · owner</h3>
+        <div class="role">On every call · Covington, LA</div>
+        <p>"I'll tell you what it costs before I start, and if the part costs more than the machine is worth, I'll say that too. I'm not here to sell you a repair you don't need."</p>
+        <p class="sample">Sample quote for the preview — swap in your own.</p>
+      </div>
+      <div>
+        <div class="sec-head" style="margin-bottom:16px">
+          <div class="eyebrow">Why neighbors call back</div>
+          <h2>The little things that make you recommend him</h2>
+        </div>
+        <ul class="checks">
+          <li><b>Shows up when he says</b> — same or next day, and a call or text if anything changes.</li>
+          <li><b>Price before work</b> — you know what it costs before the tools come out.</li>
+          <li><b>Honest about the call</b> — if a $300 part makes more sense toward a new machine, he tells you.</li>
+          <li><b>Hauls the old one away</b> — buy a used washer or dryer and the old unit leaves with him.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" class="reveal" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">What neighbors say</div>
+        <h2>Recommended around Covington &amp; Abita Springs</h2>
+      </div>
+      <div class="revs">
+        <div class="rev">
+          <div class="stars">★★★★★</div>
+          <p>"Quick response, polite, does great work. Fixed my washing machine quickly… he's honest, too!"</p>
+          <div class="who">C. G.<span>Nextdoor · Covington, LA</span></div>
+        </div>
+        <div class="rev">
+          <div class="stars">★★★★★</div>
+          <p>"My experience was a 20/10. Showed up on time and fixed my dryer super fast. Definitely recommend this company!"</p>
+          <div class="who">F. W.<span>Nextdoor · Covington, LA</span></div>
+        </div>
+        <div class="rev">
+          <div class="stars">★★★★★</div>
+          <p>"Identified the problem with the broken washer… very fair price for the used washer and hauling away the old. I would recommend Brian."</p>
+          <div class="who">C. J.<span>Nextdoor · Covington, LA</span></div>
+        </div>
+        <div class="rev">
+          <div class="stars">★★★★★</div>
+          <p>"Showed up the next day. Assessed and fixed issues immediately. Super friendly and responsive."</p>
+          <div class="who">Kimberly S.<span>Yelp review</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="container">
+      <div class="steps-wrap">
+        <div class="eyebrow">How it works</div>
+        <h2 style="font-size:clamp(28px,4vw,38px);color:var(--navy)">Three steps, no runaround</h2>
+        <div class="steps">
+          <div class="step"><div class="n">01</div><h3>Call, text or send the form</h3><p>Tell us the appliance and what it's doing. A photo of the model sticker helps.</p></div>
+          <div class="step"><div class="n">02</div><h3>Brian comes to you</h3><p>Fully mobile across the Northshore. Same or next-day slot between 7 AM and 6 PM.</p></div>
+          <div class="step"><div class="n">03</div><h3>Fixed, explained, cleaned up</h3><p>Often done in 10–20 minutes. You get the price up front and the old parts taken away.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quote" class="reveal" style="padding-top:0">
+    <div class="container">
+      <div class="quote-wrap">
+        <div>
+          <div class="eyebrow">Book a repair</div>
+          <h2 style="font-size:clamp(28px,4vw,38px);margin-bottom:10px;color:var(--navy)">Tell Brian what's broken</h2>
+          <p style="color:var(--ink-2);font-size:14.5px">Call or text, or send this and Brian will get back to you with a time. Same or next-day service, and you'll know the price before any work starts.</p>
+          <p style="margin-top:18px;font-size:14px;color:var(--ink-2)">
+            <b style="color:var(--ink)">Call / text</b> · <a href="tel:+19855901961" style="color:var(--orange-dk);font-weight:800">(985) 590-1961</a><br>
+            <b style="color:var(--ink)">Email</b> · byersappliancerepair@outlook.com
+          </p>
+          <div class="area">
+            <span>Covington</span><span>Abita Springs</span><span>Mandeville</span><span>Lacombe</span>
+            <span>Madisonville</span><span>Pearl River</span><span>Folsom</span><span>Slidell</span>
+          </div>
+        </div>
+        <div>
+          <form id="estForm">
+            <div class="two">
+              <div class="field"><label>Name</label><input type="text" placeholder="Denise LeBlanc" required></div>
+              <div class="field"><label>Phone</label><input type="tel" placeholder="(985) 555-0142" required></div>
+            </div>
+            <div class="two">
+              <div class="field"><label>Appliance</label>
+                <select><option>Washer</option><option>Dryer</option><option>Stove / oven</option><option>Dishwasher</option><option>Dryer cleanout — $90</option><option>Used appliance</option><option>Not sure yet</option></select>
+              </div>
+              <div class="field"><label>Zip / area</label><input type="text" placeholder="Covington 70435" required></div>
+            </div>
+            <div class="field"><label>What's it doing?</label><textarea rows="3" placeholder="Front-load washer won't spin — makes a knocking noise on the spin cycle."></textarea></div>
+            <button class="btn btn-orange" style="width:100%">Request service</button>
+            <div class="ok" id="estOk"><b>Request sent.</b> On the live site this emails Brian and texts him the details — appliance, area and the issue already filled in.</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container fgrid">
+    <div>
+      <h4>Byers Appliance Repair LLC</h4>
+      <p>74379 Allen Rd<br>Covington, LA 70435</p>
+      <p style="margin-top:10px"><a href="tel:+19855901961">(985) 590-1961</a><br><a href="mailto:byersappliancerepair@outlook.com">byersappliancerepair@outlook.com</a></p>
+    </div>
+    <div>
+      <h4>What we do</h4>
+      <p>Washers · dryers · stoves · dishwashers<br>Used appliance sales &amp; haul away<br>Dryer cleanouts · 7 days, 7 AM – 6 PM</p>
+    </div>
+    <div>
+      <h4>Service area</h4>
+      <p>Covington &amp; Abita Springs<br>Mandeville, Lacombe, Madisonville<br>Pearl River, Folsom, Slidell — the Northshore</p>
+    </div>
+  </div>
+  <div class="container">
+    <p class="fine">Free design preview prepared by LocalLift Studio for Byers Appliance Repair LLC. Photos are samples, contact details come from public listings, and review quotes are shortened from public Nextdoor and Yelp reviews. Nothing here is live and no obligation is implied.</p>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a href="tel:+19855901961" class="mb-call">📞 Call Brian</a>
+  <a href="#quote" class="mb-q">Book a Repair</a>
+</div>
+
+<script>
+  document.getElementById('estForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('estOk').style.display='block';});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.08});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // count-up for the stat band
+  function countUp(el){
+    const end=parseFloat(el.dataset.target), dec=el.dataset.dec?parseInt(el.dataset.dec):0;
+    const pre=el.dataset.pre||'', post=el.dataset.post||'';
+    const t0=performance.now(), dur=900;
+    function tick(t){const p=Math.min(1,(t-t0)/dur), v=end*(1-Math.pow(1-p,3));
+      el.textContent=pre+v.toFixed(dec)+post; if(p<1)requestAnimationFrame(tick); else el.textContent=pre+end.toFixed(dec)+post;}
+    requestAnimationFrame(tick);
+  }
+  const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){countUp(e.target);sio.unobserve(e.target)}}),{threshold:.3});
+  document.querySelectorAll('.cn').forEach(el=>sio.observe(el));
+</script>
+</body>
+</html>
